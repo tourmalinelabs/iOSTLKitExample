@@ -6,6 +6,9 @@
 build/
 DerivedData/
 
+## Local signing settings
+/Configuration/Local.xcconfig
+
 ## Gem Bundle
 vendor/
 
@@ -20,6 +23,7 @@ vendor/
 !default.perspectivev3
 xcuserdata/
 xcshareddata
+!TLKitExample.xcodeproj/xcshareddata/
 .idea
 
 ## Other

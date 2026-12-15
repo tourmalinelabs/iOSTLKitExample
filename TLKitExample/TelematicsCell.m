@@ -1,5 +1,6 @@
 /* *****************************************************************************
- * Copyright 2023 Tourmaline Labs, Inc. All rights reserved.
+ * TelematicsCell.m
+ * Copyright 2026 Tourmaline Labs, Inc. All rights reserved.
  * Confidential & Proprietary - Tourmaline Labs, Inc. ("TLI")
  *
  * The party receiving this software directly from TLI (the "Recipient")
@@ -23,30 +24,25 @@
 #import "TLTelematicsEvent+Format.h"
 
 @interface TelematicsCell ()
-// IBOutlets
-@property (weak, nonatomic) IBOutlet UILabel *labelTripId;
-@property (weak, nonatomic) IBOutlet UILabel *labelType;
-@property (weak, nonatomic) IBOutlet UILabel *labelTime;
-@property (weak, nonatomic) IBOutlet UILabel *labelDuration;
-@property (weak, nonatomic) IBOutlet UILabel *labelCoordinate;
-@property (weak, nonatomic) IBOutlet UILabel *labelSpeed;
-@property (weak, nonatomic) IBOutlet UILabel *labelSeverity;
+@property (nonatomic, weak) IBOutlet UILabel *labelTripId;
+@property (nonatomic, weak) IBOutlet UILabel *labelType;
+@property (nonatomic, weak) IBOutlet UILabel *labelTime;
+@property (nonatomic, weak) IBOutlet UILabel *labelDuration;
+@property (nonatomic, weak) IBOutlet UILabel *labelCoordinate;
+@property (nonatomic, weak) IBOutlet UILabel *labelSpeed;
+@property (nonatomic, weak) IBOutlet UILabel *labelSeverity;
 @end
 
 @implementation TelematicsCell
 
-- (void)awakeFromNib {
-    [super awakeFromNib];
-}
-
 - (void)configureCellWithTelematicsEvent:(TLTelematicsEvent *)event {
-    self.labelTripId.text     = event.formattedTripID;
-    self.labelType.text       = event.formattedType;
-    self.labelTime.text       = event.formattedTime;
-    self.labelDuration.text   = event.formattedDuration;
+    self.labelTripId.text = event.formattedTripID;
+    self.labelType.text = event.formattedType;
+    self.labelTime.text = event.formattedTime;
+    self.labelDuration.text = event.formattedDuration;
     self.labelCoordinate.text = event.formattedCoordinate;
-    self.labelSpeed.text      = event.formattedSpeed;
-    self.labelSeverity.text   = event.formattedSeverity;
+    self.labelSpeed.text = event.formattedSpeed;
+    self.labelSeverity.text = event.formattedSeverity;
 }
 
 @end

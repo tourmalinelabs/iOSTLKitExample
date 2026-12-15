@@ -1,0 +1,16 @@
+//
+//  Examples.xcconfig
+//  TLKitExample
+//
+//  Copyright © 2026 Tourmaline Labs, Inc. All rights reserved.
+//
+
+// Public demo key shared by all three examples. Use only for testing.
+TLKIT_API_KEY = bdf760a8dbf64e35832c47d8d8dffcc0
+
+// Each app keeps its target name as the suffix in Debug and Release.
+EXAMPLE_BUNDLE_ID_PREFIX = com.tourmalinelabs
+PRODUCT_BUNDLE_IDENTIFIER = $(EXAMPLE_BUNDLE_ID_PREFIX).$(TARGET_NAME)
+
+// Optional signing team and overrides for local device testing.
+#include? "Local.xcconfig"

@@ -1,5 +1,6 @@
 /* *****************************************************************************
- * Copyright 2023 Tourmaline Labs, Inc. All rights reserved.
+ * TLLocation+Format.h
+ * Copyright 2026 Tourmaline Labs, Inc. All rights reserved.
  * Confidential & Proprietary - Tourmaline Labs, Inc. ("TLI")
  *
  * The party receiving this software directly from TLI (the "Recipient")
@@ -24,10 +25,12 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface TLLocation (Format)
+
 - (NSString *)formattedLocation;
 - (NSString *)formattedTime;
 - (NSString *)formattedAddress;
 - (NSString *)formattedState;
+
 @end
 
 NS_ASSUME_NONNULL_END

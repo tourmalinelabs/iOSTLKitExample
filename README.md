@@ -1,474 +1,688 @@
-# Getting started with TLKit for iOS
+# TLKit for iOS
 
-This document contains a quick start guide for integrating `TLKit`
-into your iOS application.
+Use TLKit to detect trips automatically or record them on demand, receive
+telematics events, and query trip and location history. This guide covers
+TLKit **24.0.26120701**. The Swift examples use an Objective-C bridging
+header. Expand **Objective-C** under each Swift example for the equivalent
+implementation.
 
-# Sample Project
+[Sample app](https://github.com/tourmalinelabs/iOSTLKitExample) ·
+[Release notes](CHANGELOG.md) · [Migrating from 17.x to 22.x](MIGRATION.md)
 
-Checkout our sample project `TLKitExample` for a simple working example of
-how developers can use `TLKit`.
+You’ll need an API key for your app, the cloud region assigned to your
+account, and a way to identify each user. Have a physical iPhone available
+to test background recording.
 
-# Integrating TLKit framework into a project
+## 1. Install TLKit
 
-## Option 1: CocoaPods
+Choose one installation method per target.
 
-We recommand installing `TLKit` using [CocoaPods](http://cocoapods.org/), which
-provides a simple dependency management system that automates the error-prone
-process of manually configuring libraries. First make sure you have `CocoaPods`
-installed (you will also need to have Ruby installed):
+### 1.1 CocoaPods (recommended)
 
-```
-sudo gem install cocoapods
-pod setup
-```
-
-Now create an empty file in the root of your project directory, and name it
-`Podfile` or just run the following command:
-
-```
-pod init
-```
-
-Open and edit the `Podfile` as follow:
+If your project has no Podfile, run `pod init` in the project directory.
+Add the TLKit source before the public CocoaPods source. Replace `MyApp`
+with your target name and keep your app’s deployment target. This example
+uses iOS 15.
 
 ```ruby
 source 'https://github.com/tourmalinelabs/iOSTLKitSDK.git'
-source 'https://github.com/CocoaPods/Specs.git'
+source 'https://cdn.cocoapods.org/'
 
-platform :ios, '11.0'
-
+platform :ios, '15.0'
 use_frameworks!
 
-pod 'TLKit'
-...
+target 'MyApp' do
+  pod 'TLKit', '24.0.26120701'
+end
 ```
 
-_Note_:  sources declaration order matters. To avoid pod conflicts with other public
-repositories, please ensure to declare `https://github.com/tourmalinelabs/iOSTLKitSDK.git` first.
+Run `pod install` and open the generated `.xcworkspace`. To upgrade an
+existing installation, change the pinned version and run `pod update TLKit`.
+Check the resolved version in `Podfile.lock`.
 
-Finally, save and close the `Podfile` and run `pod install` to setup your
-`CocoaPods` environment and import `TLKit` into your project. Make sure to start
-working from the `.xcworkspace` file that `CocoaPods` automatically creates, not
- the `.xcodeproj` you may have had open.
+### 1.2 Manual installation
 
-That's it! You can start coding!
+1. Download [TLKit-24.0.26120701.zip](https://s3.amazonaws.com/tlsdk-ios-stage-frameworks/TLKit-24.0.26120701.zip) and unzip it.
+2. Add the entire `TLKit.xcframework` to your app target under **General →
+   Frameworks, Libraries, and Embedded Content**. Select **Do Not Embed**
+   for this static framework.
+3. Link the system frameworks listed in the [podspec](TLKit/24.0.26120701/TLKit.podspec) —
+   CFNetwork, Security, CoreMotion, CoreLocation, MobileCoreServices,
+   SystemConfiguration, UIKit, and UserNotifications.
+4. Link `libz.tbd` and `libc++.tbd`. In **Other Linker Flags**, preserve
+   `$(inherited)` and add `-lm -all_load -ObjC`.
 
-## Option 2: Manual installation 
-While Cocoapods is the recommended method for Adding `TLKit` to a project it can
-also be added manually. This also requires manually adding it's dependent frameworks,
-configuring linking, and configuring background modes.
+## 2. Configure the app target
 
-### Adding the TLKit framework
-A zip file containing the framework can be downloaded from
-[here](https://s3.amazonaws.com/tlsdk-ios-stage-frameworks/TLKit-22.3.23102601.zip).
-Once unzipped the XCFramework file can be added to an existing project by dragging the
-framework into that project, or following the
-[instructions provided Apple](https://developer.apple.com/library/ios/recipes/xcode_help-structure_navigator/articles/Adding_a_Framework.html).
+### 2.1 Enable capabilities
 
-### Dependent frameworks
+In **Signing & Capabilities**, enable **Background Modes → Location updates**.
+Add **Access WiFi Information** so TLKit can access Wi-Fi network details.
 
-In project configuration under
-`General > Linked Frameworks and Libraries` add the following
-dependencies
+### 2.2 Request permissions
 
-* `TLKit.xcframework`
-* `SystemConfiguration.framework`
-* `CoreMotion.framework`
-* `CoreLocation.framework`
-* `Security.framework`
-* `libstdc++.tbd`
-* `libz.tbd`
+Add the following usage descriptions to the app’s `Info.plist`. Write the
+messages in your users’ language and explain how your app uses the data.
 
-### Linking  
+| Key | What to explain |
+| --- | --- |
+| `NSLocationWhenInUseUsageDescription` | Why recording a trip requires the user’s location. |
+| `NSLocationAlwaysAndWhenInUseUsageDescription` | Why automatic recording needs location while the app is in the background. |
+| `NSMotionUsageDescription` | How motion data helps detect the start and end of a trip. |
 
-For each target using `TLKit`, in the configuration under
-`Build Settings > Other Linker Flags` make sure the following flags are
-set `-lm -all_load -ObjC`
+During onboarding, request location access before starting trip recording.
+For automatic background trips, guide users through granting **Always**
+access. Trip recording requires **Precise Location** where that setting is
+available. We also recommend requesting **Motion & Fitness** access to
+improve detection and reduce battery use.
 
-If you see errors related to linking, it is possible that
-`libc++` is not being linked for you. To solve this either change one
-file extension from `.m` to `.mm` or add a new empty `c++` file to the
-project.
+## 3. Start TLKit
 
-If you see errors related to duplicated symbols or similar linking
-errors this could be caused by the above linking flags. In this case just try
-to replace `-lm -all_load -ObjC` with `-force_load TLKit.framework/Versions/A/TLKit`
+### 3.1 Choose a monitoring mode
 
-## Configure Background Modes
+Pass one of these values to the initializer’s `mode:` parameter.
 
-Under `Capabilities > Background Modes` check the box next to
-`Location Updates`
+| Swift | Objective-C | Behavior |
+| --- | --- | --- |
+| `.automatic` | `TLMonitoringModeAutomatic` | TLKit detects when trips start and end. |
+| `.manual` | `TLMonitoringModeManual` | Your app starts and stops each trip. |
+| `.unmonitored` | `TLMonitoringModeUnmonitored` | TLKit does not monitor drives. |
 
-# Using TLKit
+### 3.2 Choose a region and authentication method
 
-`TLKit` needs to be initialized with some information and a trip detection mode 
-in order to use any of its features. 
+Use `.US` (`TLCloudAreaUS`) unless your account is provisioned for `.EU` (`TLCloudAreaEU`).
+For data collection, pass the SHA-256 digest of the user’s email address
+or another approved identifier. Use the same identifier on every launch.
+For password-based accounts, replace `hashedId:` with `username:password:`
+in the initializer below. Pass the username and password as separate arguments.
 
-## Initialization
+If your app manages its own tokens, implement `TLAuthenticationManagerDelegate`
+and call `initWithAuthManager:mode:launchOptions:withResultToQueue:withHandler:`.
+The delegate supplies credentials, retrieves tokens, handles invalid tokens,
+and cleans up when the session ends. See `TLAuthenticationManagerDelegate.h`
+for the required methods and the `TLAuthenticationHelper` login helpers.
 
-Because of `TLKit` integration, your app will be able to automatically restart in background in different circumstances: significant location changes, geofence event, device reboot, app update, crash... 
-When the app starts the AppDelegate's 
+### 3.3 First launch and background relaunch
+
+Start TLKit after onboarding. Save whether the session should resume and
+make the required settings and credentials available locally. Store
+credentials securely, for example in the Keychain.
+
+When iOS relaunches the app in the background, the user may never see a
+screen. If TLKit was running, call the same startup routine directly from
+`application(_:didFinishLaunchingWithOptions:)` in Swift or
+`application:didFinishLaunchingWithOptions:` in Objective-C. Pass the current launch
+options, which may be nil. Do not wait for a network request or a view
+controller to load. Recreate your listeners after initialization succeeds.
+
+**Header setup for both languages**
+
+For Swift, put the following imports in your app’s bridging header, for
+example `MyApp-Bridging-Header.h`. In the app target’s **Build Settings →
+Objective-C Bridging Header**, set the path to that file relative to the
+project directory. If you already have a bridging header, reuse it.
+For Objective-C, add the same imports to your implementation file.
 
 ```objc
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(nullable NSDictionary<UIApplicationLaunchOptionsKey, id> *)launchOptions
+#import <TLKit/TLKit.h>
+#import <TLKit/TLLaunchOptions.h>
+#import <TLKit/TLActivityManager.h>
+#import <TLKit/TLLocationManager.h>
+#import <TLKit/TLActivityEvent.h>
+#import <TLKit/TLTrip.h>
+#import <TLKit/TLLocation.h>
+#import <TLKit/TLTelematicsEvent.h>
 ```
 
-method is called. It is the integrator responsability to know if `TLKit` was previously running.
-If that was the case you must call `[TLKit initWithApiKey:...]` to reauthenticate the user.
-This is very important to initialize `TLKit` as quickly as possible to ensure that the keep alive mechanism is effectively set before iOS decides to kill or suspend the app. 
-You must not defer the initialization because you need a network reponse or you wait another thread to dispatch some information.
+In your Swift file, import UIKit. The bridging header makes the TLKit
+types available directly.
 
-For being able to do that you will probably have to store locally all the starting parameters you need like:
-- the API key
-- the cloud area (US or EU)
-- the user credentials (username and password or hashed id)
-- the monitoring mode (Automatic, Manual or Unmonitored)
-- the user information (first name, last name, external id, group identifiers to join in case you use the `TLLaunchOptions`...)
-
-### API key
-
-You have to provide an API key associated to your company's account.
-
-### Area
-
-You have to specify the `TLCloudArea`, the default one should always be the US area `TLCloudAreaUS`. If you have been told to do so use the european area `TLCloudAreaEU` instead.
-
-### User credentials
-
-There are two types of user creadentials that can be used to initialize `TLKit`:
-  1. A SHA-256 hash of some user id. Currently only hashes of emails are allowed
-  but other TL approved ids could be used.
-  2. An application specific username and password.
-
-The first type is appropriate for cases where the SDK is used only for data collection. The second type is useful in cases where the application wants to access the per user data and provide password protected access to it to it's users.
-
-### User information (TLLaunchOptions)
-
-Additional information can be passed when initializing `TLKit` such as:
-- first name, 
-- last name, 
-- external identifier, 
-- group identifiers to join 
-
-For that we use the `TLLaunchOptions` object like below:
-
-First we capture the launch options dictionary from the `AppDelegate` for passing it later to `TLKit`. This dictionary contains information such as app launch reason (location changes, user launch, remote notification...).
-
-```objc
-- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(nullable NSDictionary<UIApplicationLaunchOptionsKey, id> *)launchOptions {
-    
-    self.appLaunchOptions = launchOptions;
-    
-    // call TLKit initialization if needed ...
-}
+```swift
+import UIKit
 ```
 
-Before `TLKit` initialization, create a dictionary containing the `TLLaunchOptions` and the app's launch options dictionary using respectively `TLLaunchOptionsKey` and `TLAppDelegateLaunchOptionsKey` keys:
+The examples below use automatic mode. Call this method on your app
+delegate with your API key, the user’s email, and the launch options
+received from iOS. The authentication handler reports status changes.
+Use `.authenticated` (`TLAuthenticationStatusAuthenticated`) to identify a successful login.
+Handle password expiration, invalid credentials, and disabled accounts
+using the status, even when the error is nil. The completion handler
+reports SDK startup separately. Serialize startup calls in your app so
+two callers cannot start initialization at the same time.
 
-```objc
-// TLLaunchOptions 
-TLLaunchOptions *tlLaunchOptions = TLLaunchOptions.new;
-tlLaunchOptions.firstname = @"Bob";
-tlLaunchOptions.lastname = @"Smith";
-tlLaunchOptions.externalId = @"my-company-identifier-xyz";
-[tlLaunchOptions addGroupExternalIds:@[@"team_blue", @"team_green"] 
-                             toOrgId:123];
+```swift
+func startTLKit(apiKey: String, email: String,
+                appLaunchOptions: [UIApplication.LaunchOptionsKey: Any]?) {
+    guard !TLKit.isInitialized else { return }
 
-NSMutableDictionary *launchOptions = NSMutableDictionary.dictionary;
-launchOptions[TLLaunchOptionsKey] = tlLaunchOptions;
-if (self.appLaunchOptions != nil) { 
-    launchOptions[TLAppDelegateLaunchOptionsKey] = self.appLaunchOptions;
-}
+    var options: [AnyHashable: Any] = [:]
+    if let appLaunchOptions {
+        options[TLAppDelegateLaunchOptionsKey] = appLaunchOptions
+    }
 
-// then pass launctOptions to `TLKit`...
-```
-
-### Automatic and manual modes
-
-`TLKit` can be initialized for either automatic trip detection where the SDK
-will automatically detect and monitor trips or a manual trip detection where
-the SDK will only monitor trips when explicitly told to by the application.
-
-The first mode is useful in cases where the user is not interacting with the
-application to start and end trips. While the second mode is useful when the
-user will explicitly start and end trips in the application.
-
-## Example initialization with SHA-256 hash in automatic mode
-
-The below example demonstrates initialization with just a SHA-256 hash using `TLDigest` helper.
-
-Once started in this mode `TLKit` is able to automatically detect and record
-all trips.
-
-```objc
-NSString *hashedId = [TLDigest sha256:@"iosexample@tourmalinelabs.com"];
-
-[TLKit initWithApiKey:API_KEY
-                 area:TLCloudAreaUS
-             hashedId:hashedId
-          authHandler:^(TLAuthenticationStatus status, NSError *_Nullable error) {
-            ...
-          }
-                 mode:TLMonitoringModeAutomatic
-        launchOptions:launchOptions
-    withResultToQueue:dispatch_get_main_queue()
-          withHandler:^(BOOL successful, NSError *error) {
-            if (error) {
-                NSLog(@"Failed to start TLKit: %@", error);
-                return;
+    TLKit.initWithApiKey(
+        apiKey,
+        area: .US,
+        hashedId: TLDigest.sha256(email),
+        authHandler: { status, error in
+            if status == .authenticated {
+                // The user is authenticated.
+            } else if status != .none || error != nil {
+                // Handle the status and any accompanying error.
             }
-        }];
+        },
+        mode: .automatic,
+        launchOptions: options,
+        withResultTo: .main
+    ) { successful, error in
+        guard successful, error == nil else {
+            print("TLKit startup failed")
+            return
+        }
+        print("TLKit started", TLKit.version)
+        // Register listeners here.
+    }
+}
 ```
 
-## Destroying TLKit.
+<details>
+<summary>Objective-C</summary>
 
-Once initialized there is no reason to destroy `TLKit` unless you need to
-authenticate a different user. Or in those cases, `TLKit` can be destroyed as follows:
+```objc
+- (void)startTLKitWithKey:(NSString *)apiKey
+                    email:(NSString *)email
+         appLaunchOptions:(NSDictionary *)appLaunchOptions {
+    if (TLKit.isInitialized) return;
+
+    NSMutableDictionary *options = [NSMutableDictionary dictionary];
+    if (appLaunchOptions) {
+        options[TLAppDelegateLaunchOptionsKey] = appLaunchOptions;
+    }
+
+    [TLKit initWithApiKey:apiKey
+                     area:TLCloudAreaUS
+                 hashedId:[TLDigest sha256:email]
+              authHandler:^(TLAuthenticationStatus status, NSError *error) {
+                  if (status == TLAuthenticationStatusAuthenticated) {
+                      // The user is authenticated.
+                  } else if (status != TLAuthenticationStatusNone || error) {
+                      // Handle the status and any accompanying error.
+                  }
+              }
+                     mode:TLMonitoringModeAutomatic
+            launchOptions:options
+        withResultToQueue:dispatch_get_main_queue()
+              withHandler:^(BOOL successful, NSError *error) {
+                  if (!successful || error) {
+                      NSLog(@"TLKit startup failed (%ld)", (long)error.code);
+                      return;
+                  }
+                  NSLog(@"TLKit %@ started", TLKit.version);
+                  // Register listeners here.
+              }];
+}
+```
+
+</details>
+
+### 3.4 Pass optional profile information
+
+To provide profile details or join groups, insert this block before
+the call to `TLKit.initWithApiKey` in Swift or `[TLKit initWithApiKey:...]`
+in Objective-C. Replace the example values with identifiers
+from your organization. Keep the iOS launch options in the same dictionary.
+
+```swift
+let profile = TLLaunchOptions()
+profile.firstname = "Bob"
+profile.lastname = "Smith"
+profile.externalId = "employee-42"
+profile.addGroupExternalIds(["team_blue", "team_green"], toOrgId: 123)
+options[TLLaunchOptionsKey] = profile
+```
+
+<details>
+<summary>Objective-C</summary>
+
+```objc
+TLLaunchOptions *profile = [TLLaunchOptions new];
+profile.firstname = @"Bob";
+profile.lastname = @"Smith";
+profile.externalId = @"employee-42";
+[profile addGroupExternalIds:@[@"team_blue", @"team_green"] toOrgId:123];
+options[TLLaunchOptionsKey] = profile;
+```
+
+</details>
+
+You can also set `title` and `userInfo`. If your onboarding flow uses
+numeric group IDs or invitation tokens, use `addGroupIds:toOrgId:` or
+`addGroupTokens:toOrgId:` instead of `addGroupExternalIds:toOrgId:`.
+
+## 4. Monitor trips and telematics events
+
+### 4.1 Register listeners
+
+Keep the managers alive for as long as you need their listeners. Declare
+these properties on the object that owns the monitoring session.
+
+```swift
+private var activityManager: TLActivityManager?
+private var locationManager: TLLocationManager?
+private var manualTripId: UUID?
+```
+
+<details>
+<summary>Objective-C</summary>
+
+```objc
+@property (nonatomic, strong) TLActivityManager *activityManager;
+@property (nonatomic, strong) TLLocationManager *locationManager;
+@property (nonatomic, strong) NSUUID *manualTripId;
+```
+
+</details>
+
+After startup, create the managers and register listeners once per session.
+A trip can produce several updates as TLKit refines its route. Update the
+existing trip in your UI instead of creating a row for every callback.
+
+```swift
+activityManager = TLActivityManager()
+locationManager = TLLocationManager()
+
+activityManager?.listenForTripEvents(to: .main) { event, error in
+    guard error == nil, let event else { return }
+    // Use event.activity.id as the key in your local trip list.
+    if event.type == .removed {
+        // Remove this trip from the list.
+    } else {
+        // Insert or refresh the trip.
+    }
+}
+
+activityManager?.listenForTelematicsEvents(to: .main) { event, error in
+    guard error == nil, let event else { return }
+    // Match event.tripId to the trip and event.eventId to the event.
+    print("Driving event", event.typeStr)
+}
+```
+
+<details>
+<summary>Objective-C</summary>
+
+```objc
+self.activityManager = [TLActivityManager new];
+self.locationManager = [TLLocationManager new];
+
+[self.activityManager listenForTripEventsToQueue:dispatch_get_main_queue()
+    withHandler:^(TLActivityEvent *event, NSError *error) {
+        if (error || !event) return;
+        // Use event.activity.id as the key in your local trip list.
+        if (event.type == TLActivityEventRemoved) {
+            // Remove this trip from the list.
+        } else {
+            // Insert or refresh the trip.
+        }
+    }];
+
+[self.activityManager listenForTelematicsEventsToQueue:dispatch_get_main_queue()
+    withHandler:^(TLTelematicsEvent *event, NSError *error) {
+        if (error || !event) return;
+        // Match event.tripId to the trip and event.eventId to the event.
+    }];
+```
+
+</details>
+
+Trip notifications can report `TLActivityEventStarted`, `TLActivityEventUpdated`,
+`TLActivityEventStopped`, `TLActivityEventFinalized`, or `TLActivityEventRemoved`.
+A stop does not guarantee that scores are ready. Inspect `event.activity.state`:
+`TLActivityStateComplete` means recording has ended and analysis is ongoing.
+`TLActivityStateAnalyzed` means analysis has finished. Scores on `TLTrip`
+are optional.
+
+### 4.2 Record a manual trip
+
+Initialize TLKit with `.manual` (`TLMonitoringModeManual`). For a single active trip,
+call the following from the start button. A second call returns the
+current trip’s ID. If the result is nil, keep the UI in the stopped state.
+
+```swift
+if let tripId = activityManager?.startSingleManualTrip() {
+    manualTripId = tripId
+}
+```
+
+<details>
+<summary>Objective-C</summary>
+
+```objc
+NSUUID *tripId = [self.activityManager startSingleManualTrip];
+if (tripId) {
+    self.manualTripId = tripId;
+}
+```
+
+</details>
+
+From the stop button, pass back the same ID. Keep a copy if you plan to
+query that trip later.
+
+```swift
+if let tripId = manualTripId {
+    activityManager?.stopManualTrip(tripId)
+    manualTripId = nil
+}
+```
+
+<details>
+<summary>Objective-C</summary>
+
+```objc
+if (self.manualTripId) {
+    [self.activityManager stopManualTrip:self.manualTripId];
+    self.manualTripId = nil;
+}
+```
+
+</details>
+
+For overlapping trips, call `startManualTrip` for each one. Keep every
+non-nil ID and stop each trip separately with `stopManualTrip:`.
+
+After a relaunch, call `queryManualTripsToQueue:withHandler:` to recover
+active manual trips and their IDs. Use `stopAllManualTrips` only when
+the user intends to end every active manual trip.
+
+### 4.3 Query trips and events
+
+Trip queries can return activities across all organizations the user
+belongs to. Filter the results if your UI shows only one organization.
+To fetch up to 100 trips from the last 24 hours, use a bounded date range.
+
+```swift
+let end = Date()
+let start = end.addingTimeInterval(-24 * 60 * 60)
+activityManager?.queryTrips(from: start, to: end, withLimit: 100, to: .main) { trips, error in
+    guard error == nil, let trips else { return }
+    print("Trips found", trips.count)
+}
+```
+
+<details>
+<summary>Objective-C</summary>
+
+```objc
+NSDate *end = [NSDate date];
+NSDate *start = [end dateByAddingTimeInterval:-24 * 60 * 60];
+[self.activityManager queryTripsFromDate:start toDate:end withLimit:100
+    toQueue:dispatch_get_main_queue()
+    withHandler:^(NSArray *trips, NSError *error) {
+        if (error) return;
+        NSLog(@"Trips found: %lu", (unsigned long)trips.count);
+    }];
+```
+
+</details>
+
+For a known `tripId` (`UUID` in Swift, `NSUUID *` in Objective-C), query the trip and its telematics events
+separately. A successful query can return an empty array.
+
+```swift
+activityManager?.queryTrip(by: tripId, to: .main) { trips, error in
+    guard error == nil, let trip = trips?.first else { return }
+    print("Trip state", trip.stateStr)
+}
+
+activityManager?.queryTelematicsEvents(forTrip: tripId, to: .main) { events, error in
+    guard error == nil, let events else { return }
+    print("Events found", events.count)
+}
+```
+
+<details>
+<summary>Objective-C</summary>
+
+```objc
+[self.activityManager queryTripById:tripId toQueue:dispatch_get_main_queue()
+    withHandler:^(NSArray *trips, NSError *error) {
+        if (error || !trips.firstObject) return;
+        // Display trips.firstObject.
+    }];
+
+[self.activityManager queryTelematicsEventsForTrip:tripId
+    toQueue:dispatch_get_main_queue()
+    withHandler:^(NSArray *events, NSError *error) {
+        if (error) return;
+        NSLog(@"Events found: %lu", (unsigned long)events.count);
+    }];
+```
+
+</details>
+
+## 5. Listen for low-power location updates
+
+### 5.1 Start location updates
+
+Register a location listener if your app needs location history. History
+only covers periods when a listener was registered.
+
+```swift
+locationManager?.listenForLocationEvents(to: .main, withHandler: { location in
+    // Process the location update.
+}, completion: { successful, error in
+    if !successful || error != nil {
+        print("Could not start location updates")
+    }
+})
+```
+
+<details>
+<summary>Objective-C</summary>
+
+```objc
+[self.locationManager listenForLocationEventsToQueue:dispatch_get_main_queue()
+    withHandler:^(TLLocation *location) {
+        // Process the location update.
+    }
+    completion:^(BOOL successful, NSError *error) {
+        if (!successful || error) NSLog(@"Could not start location updates");
+    }];
+```
+
+</details>
+
+Read `locationManager?.location()` in Swift or `[self.locationManager location]`
+in Objective-C for the last received location.
+It returns nil until the first update. Use `timestamp`, `coordinate`, and
+`horizontalAccuracy` to decide whether the fix is suitable for your UI.
+
+### 5.2 Query location history
+
+Use the same `start` and `end` dates as in the trip query above.
+
+```swift
+locationManager?.queryLocations(from: start, to: end, withLimit: 30, to: .main) { locations, error in
+    guard error == nil, let locations else { return }
+    print("Locations found", locations.count)
+}
+```
+
+<details>
+<summary>Objective-C</summary>
+
+```objc
+[self.locationManager queryLocationsFromDate:start toDate:end withLimit:30
+    toQueue:dispatch_get_main_queue()
+    withHandler:^(NSArray<TLLocation *> *locations, NSError *error) {
+        if (error) return;
+        NSLog(@"Locations found: %lu", (unsigned long)locations.count);
+    }];
+```
+
+</details>
+
+## 6. Manage the SDK session
+
+### 6.1 Check synchronization and configuration
+
+`TLKit.isInitialized` indicates that the engine is running. To check
+whether data is synchronized, read `TLKit.isSynchronized` or subscribe
+to synchronization events. Use the same class to remove the listener.
+
+```swift
+TLKit.listenForEngineSync(to: .main) { successful, error in
+    guard successful, error == nil else { return }
+    // Refresh data that depends on synchronization.
+}
+```
+
+<details>
+<summary>Objective-C</summary>
+
+```objc
+[TLKit listenForEngineSyncToQueue:dispatch_get_main_queue()
+    withHandler:^(BOOL successful, NSError *error) {
+        if (!successful || error) return;
+        // Refresh data that depends on synchronization.
+    }];
+```
+
+</details>
+
+### 6.2 Forward remote notifications when enabled
+
+If your integration uses TLKit push notifications, forward the APNs
+registration result from your app delegate.
+
+1. On success, call `TLKit.didRegisterForRemoteNotifications(withDeviceToken: deviceToken)`
+   or `[TLKit didRegisterForRemoteNotificationsWithDeviceToken:deviceToken]`.
+2. On failure, call `TLKit.didFailToRegisterForRemoteNotificationsWithError(error)`
+   or `[TLKit didFailToRegisterForRemoteNotificationsWithError:error]`.
+3. For an incoming payload, call `TLKit.didReceiveRemoteNotification(userInfo, completionHandler: handler)`
+   or `[TLKit didReceiveRemoteNotification:userInfo completionHandler:handler]`
+   with a completion block. A return value of `true` (`YES`) means TLKit recognized
+   the payload. Wait for the block to report the result. If the method returns
+   `false` (`NO`), handle the notification in your app. Complete the iOS background
+   fetch callback exactly once on either path.
+
+### 6.3 Stop listeners and shut down TLKit
+
+Remove listeners when their owner no longer needs updates.
+
+```swift
+TLKit.stopListeningForEngineSync()
+activityManager?.stopListeningForTripEvents()
+activityManager?.stopListeningForTelematicsEvents()
+locationManager?.stopListeningForLocationEvents()
+```
+
+<details>
+<summary>Objective-C</summary>
+
+```objc
+[TLKit stopListeningForEngineSync];
+[self.activityManager stopListeningForTripEvents];
+[self.activityManager stopListeningForTelematicsEvents];
+[self.locationManager stopListeningForLocationEvents];
+```
+
+</details>
+
+Choose one of the following shutdown paths.
+
+#### 6.3.1 Shut down TLKit directly
+
+Call `destroy` directly when you do not need to wait for a final upload.
+For example, the current trip has already ended and the app has confirmed
+that synchronization is complete. The completion handler confirms that
+TLKit has stopped. It does not confirm that pending data was uploaded.
+
+```swift
+TLKit.destroyWithResult(to: .main) { successful, error in
+    guard successful, error == nil else { return }
+    // TLKit has stopped.
+}
+```
+
+<details>
+<summary>Objective-C</summary>
 
 ```objc
 [TLKit destroyWithResultToQueue:dispatch_get_main_queue()
-                        withHandler:^(BOOL successful, NSError * _Nullable error) {
-                            if (error) {
-                                NSLog(@"Stopping TLKit Failed: %@", error);
-                                return;
-                            }
-                            NSLog(@"Stopped TLKit!");
-                        }];
+    withHandler:^(BOOL successful, NSError *error) {
+        if (!successful || error) return;
+        // TLKit has stopped.
+    }];
 ```
 
-### Pre-authorize Location Manager access
+</details>
 
-`TLKit` utilizes GPS as one of it's context sensor. As such it is
-best practice to request "Always" authorization from
-the user for accesssing location prior to initializing `TLKit`.
+#### 6.3.2 End the current trip and sync before shutdown
 
-_Note_: iOS 14 introduced location permissions precise vs. approximate location.
-This is necessary to have Precise Locations allowed to record trips.
+Use this path when your app needs to upload pending data before logout,
+especially if a trip is still in progress. `stopActivityAndSync` ends the
+current trip and requests synchronization. It leaves TLKit running.
 
-### Pre-authorize Motion & Fitness access
+Call `destroy` only after synchronization succeeds. If synchronization
+fails, keep TLKit running so the app can report the failure and retry.
 
-`TLKit` uses Motion & Fitness data to:
-- Improve trip start and end detection.
-- Increase driving behavior event accuracy.
-- Reduce battery consumption.
+```swift
+TLKit.stopActivityAndSync(to: .main) { synced, syncError in
+    guard synced, syncError == nil else {
+        print("Sync failed. TLKit is still running.")
+        return
+    }
 
-Although this is not mandatory this is highly recommended to request
-Motion & Fitness authorization prior to initializing `TLKit`.
-
-## Trip Monitoring
-
-Trip monitoring functionality is accessed through the `TLActivityManager`
-
-```objc
-self.actMgr = [TLActivityManager new];
+    TLKit.destroyWithResult(to: .main) { stopped, stopError in
+        guard stopped, stopError == nil else {
+            print("TLKit shutdown failed")
+            return
+        }
+        // Synchronization and shutdown are complete.
+    }
+}
 ```
 
-### Starting and stopping manual trips
-
-If `TLKit` was initialized into manual mode, trips can be started and
-stopped as follows.
+<details>
+<summary>Objective-C</summary>
 
 ```objc
-NSUUID *tripId = [self.activityManager startManualTrip];
-```
+[TLKit stopActivityAndSyncToQueue:dispatch_get_main_queue()
+    withHandler:^(BOOL synced, NSError *syncError) {
+        if (!synced || syncError) {
+            NSLog(@"Sync failed. TLKit is still running.");
+            return;
+        }
 
-```objc
-[self.actMgr stopManualTrip:tripId];
-```
-
-Multiple overlapping manual trips can be started at the same time.
-
-### Registering a trip event listener
-
-The application can register to receive trip start, update and events as
-follows.
-
-Register a listener with the trip monitoring service as follows.
-
-```objc
-[self.actMgr listenForTripEventsToQueue:dispatch_get_main_queue()
-                            withHandler:^(TLActivityEvent *evt, NSError *error) {
-                                // handle error
-                                if (error) {
-                                    NSLog(@"Failed to register lstnr: %@", error);
-                                    return;
-                                }
-                                NSLog(@"New TLActivityEvent: %@", evt);
-                            }];
-```
-
-_Note_: multiple trip events may be received for the same trip as the trip
-progresses and the trip processing updates the trip with more accurate map
-points.
-
-Trip events can be stopped as follows
-
-```objc
-[self.actMgr stopListeningForTripEvents];
-```
-
-### Querying previous trips
-
-Once started all trips will be recorded for querying either by date:
-
-```objc
-#import <TLKit/TLKit.h>
-...
-
-[self.actMgr queryTripsFromDate:[NSDate distantPast]
-                         toDate:[NSDate distantFuture]
-                      withLimit:100
-                        toQueue:dispatch_get_main_queue()
-                    withHandler:^(NSArray *trips, NSError *error) {
-                        if (!error) {
-                            NSLog(@"Got trips: %@", trips);
-                        }
-                    }];
-```    
-
-or by id:
-
-```objc    
-NSUUID *tripId = ...;
-[self.actMgr queryTripById:tripId
-                   toQueue:dispatch_get_main_queue()
-               withHandler:^(NSArray *trips, NSError *err) {
-                if (!error) {
-                    NSLog(@"Found trip %@", trips[0]);
+        [TLKit destroyWithResultToQueue:dispatch_get_main_queue()
+            withHandler:^(BOOL stopped, NSError *stopError) {
+                if (!stopped || stopError) {
+                    NSLog(@"TLKit shutdown failed");
+                    return;
                 }
-                }];
-```   
-
-## Telematics monitoring
-
-Telematics monitoring functionality is accessed through the `TLActivityManager` as well.
-(see Trip monitoring above).
-
-### Registering a telematics event listener
-
-The application can register to receive telematics events as follows.
-
-```objc
-[self.actMgr
-    listenForTelematicsEventsToQueue:dispatch_get_main_queue()
-                         withHandler:^(TLTelematicsEvent *evt,
-                            NSError *error) {
-                            if (error) {
-                                NSLog(@"Telematics event failed with error %@",
-                                    error);
-                            } else {
-                                NSLog(@"Telematics event: %@",
-                                    evt.description);
-                            }
-                        }];
+                // Synchronization and shutdown are complete.
+            }];
+    }];
 ```
 
-_Note_: like for the trips monitoring multiple telematics events may be received for the same trip.
+</details>
 
-Telematics events can be stopped as follows
+**Account deletion is permanent.** Reserve
+`deleteAccountWithResultToQueue:withHandler:` for an explicit account
+deletion request. It erases the account’s personal data and destroys
+the engine.
 
-```objc
-[self.actMgr stopListeningForTelematicsEvents];
-```
+## 7. Verify the integration
 
-### Querying telematics events for a specific trip
-
-Query telematics events for a specific trip as follows.
-
-```objc
-#import <TLKit/TLKit.h>
-...
-NSUUID *tripId = ...;
-[self.actMgr
-    queryTelematicsEventsForTrip:tripId
-                         toQueue:dispatch_get_main_queue()
-                     withHandler:^(NSArray *results, NSError *error) {
-                         if (error) {
-                             NSLog(@"Telematics query failed with error %@",
-                                 error);
-                         } else {
-                             NSLog(@"Got telematics events: %@",
-                                 results);
-                         }
-                     }];
-
-```
-
-## Low power location monitoring
-
-`TLKit` provides its own location manager class `TLLocationManager` which
-provides low power location monitoring.
-
-Instantiation of the manager is as follows.
-
-```objc
-#import <TLKit/TLKit.h>
-...
-TLLocationManager *locMgr = TLLocationManager.new;
-```
-
-### Listening for location updates
-
-An example of using the manager to receive location updates is provided below.
-
-A listener must be registered to begin receiving location updates as follows:
-
-```objc
-[locMgr listenForLocationEventsToQueue:dispatch_get_main_queue()
-                           withHandler:^(TLLocation *location) {
-                               NSLog(@"New location update %@", 
-                                  location.description);
-                           } 
-                           completion:^(BOOL successful, NSError* error) {
-                               if (successful) {
-                                   NSLog(@"Started Location updates!");
-                               }
-                          }];
-```
-
-A listener can be unregistered as follows:
-
-```objc
-[locMgr stopListeningForLocationEvents];
-```    
-
-
-### Querying location history
-
-`TLLLocationManager` provides the ability to query past locations via
-`queryLocations` method. The query locations method can be used as follows:
-
-```objc    
-NSDate *start = ...
-NSDate *end = ...
-[locMgr queryLocationsFromDate:start
-                        toDate:end
-                     withLimit:30
-                       toQueue:dispatch_get_main_queue()
-                   withHandler:^(NSArray *locs, NSError *error ) {
-                       NSLog(@"DB Query Result:");
-                       for (id l in locs) { NSLog(@"%@\n", l); }
-                   }];
-```
-
-_Note_: This will only include locations that were recorded while a listener
-was registered as stated in the previous section.
-
-# Trouble Shooting
-
-## Crash Reporting
-
-As crashes may happen and disturb the activity recording, it is important to monitor the app health by using a crash reporter. To give integrators the choice of tools as well as to avoid dependency conflicts, TLKit does not embed any crash reporting tool into the sdk. We highly recommend that integrators install a third-party crash reporting library such as Firebase Crashlytics, Sentry, etc.
-
-At Tourmaline Labs we are using Firebase Crashlytics in our own apps:
-https://firebase.google.com/docs/crashlytics/get-started
-
-_Note:_ TLKit is built with bitcode enabled then your app will contain the symbols at compilation time.
-
-## Out of date TLKit Cocoapod
-
-Your TLKit Cocoapod is out of date it can be updated as follows:
-
-```bash
-pod update TLKit
-```
+1. **Wrong SDK version** — Compare `TLKit.version` with the version in
+   `Podfile.lock`. For manual installs, check for an older framework in the target.
+2. **No trips** — On a physical device, check the selected mode and location
+   permissions. In manual mode, verify that starting a trip returned an ID.
+3. **Trips stop in the background** — Check **Location updates**, **Always**
+   access, and the startup path in the app delegate.
+4. **No location history** — Verify that listener registration succeeded
+   before the requested interval.
+5. **Unexpected interruptions** — TLKit does not bundle a crash reporter.
+   Use your app’s crash reporting tool to investigate interruptions.

@@ -1,5 +1,6 @@
 /* *****************************************************************************
- * Copyright 2023 Tourmaline Labs, Inc. All rights reserved.
+ * TLTrip+Format.m
+ * Copyright 2026 Tourmaline Labs, Inc. All rights reserved.
  * Confidential & Proprietary - Tourmaline Labs, Inc. ("TLI")
  *
  * The party receiving this software directly from TLI (the "Recipient")
@@ -26,60 +27,52 @@
 @implementation TLTrip (Format)
 
 - (NSString *)formattedID {
-    return [NSString stringWithFormat:@"ID: %@",
-            self.id.UUIDString];
+    return [NSString stringWithFormat:@"ID: %@", self.id.UUIDString];
 }
 
 - (NSString *)formattedType {
-    return [NSString stringWithFormat:@"Type: %@",
-            self.typeStr];
+    return [NSString stringWithFormat:@"Type: %@", self.typeStr];
 }
 
 - (NSString *)formattedState {
-    return [NSString stringWithFormat:@"State: %@",
-            self.stateStr];
+    return [NSString stringWithFormat:@"State: %@", self.stateStr];
 }
 
 - (NSString *)formattedAnalysisState {
-    return [NSString stringWithFormat:@"Analysis state: %@",
-            self.analysisStateStr];
+    return [NSString stringWithFormat:@"Analysis state: %@", self.analysisStateStr];
 }
 
 - (NSString *)formattedDistance {
-    return [NSString stringWithFormat:@"Distance: %f meters",
-            self.distance];
+    return [NSString stringWithFormat:@"Distance: %f meters", self.distance];
 }
 
 - (NSString *)formattedStartTime {
     return [NSString stringWithFormat:@"Start time: %@",
-            [self.startTime formattedDateTimeWithTimeZone:self.startTimeZone]];
+                                      [self.startTime formattedDateTimeWithTimeZone:self.startTimeZone]];
 }
 
 - (NSString *)formattedEndTime {
-    return [NSString stringWithFormat:@"End time: %@",
-            [self.endTime formattedDateTimeWithTimeZone:self.endTimeZone]];
+    return [NSString
+        stringWithFormat:@"End time: %@", [self.endTime formattedDateTimeWithTimeZone:self.endTimeZone]];
 }
 
 - (NSString *)formattedStartLocation {
     CLLocation *location = self.locations.firstObject;
-    return [NSString stringWithFormat:@"Start location: %@",
-            location ? location.formattedLatLng : @"-"];
+    return [NSString stringWithFormat:@"Start location: %@", location ? location.formattedLatLng : @"-"];
 }
 
 - (NSString *)formattedEndLocation {
     CLLocation *location = self.locations.lastObject;
-    return [NSString stringWithFormat:@"End location: %@",
-            location ? location.formattedLatLng : @"-"];
+    return [NSString stringWithFormat:@"End location: %@", location ? location.formattedLatLng : @"-"];
 }
 
 - (NSString *)formattedStartAddress {
-    return [NSString stringWithFormat:@"Start address: %@",
-            self.startAddress.length ? self.startAddress : @"-"];
+    return
+        [NSString stringWithFormat:@"Start address: %@", self.startAddress.length ? self.startAddress : @"-"];
 }
 
 - (NSString *)formattedEndAddress {
-    return [NSString stringWithFormat:@"End address: %@",
-            self.endAddress.length ? self.endAddress : @"-"];
+    return [NSString stringWithFormat:@"End address: %@", self.endAddress.length ? self.endAddress : @"-"];
 }
 
 @end

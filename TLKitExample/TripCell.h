@@ -1,5 +1,6 @@
 /* *****************************************************************************
- * Copyright 2023 Tourmaline Labs, Inc. All rights reserved.
+ * TripCell.h
+ * Copyright 2026 Tourmaline Labs, Inc. All rights reserved.
  * Confidential & Proprietary - Tourmaline Labs, Inc. ("TLI")
  *
  * The party receiving this software directly from TLI (the "Recipient")
@@ -26,7 +27,9 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface TripCell : UITableViewCell
+
 - (void)configureCellWithTrip:(TLTrip *)trip;
+
 @end
 
 NS_ASSUME_NONNULL_END

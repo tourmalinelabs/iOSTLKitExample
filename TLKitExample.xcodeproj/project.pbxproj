@@ -3,10 +3,16 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0342D1E6CC77C233263B7E85 /* DashboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F98FA177652C9899B736A09 /* DashboardViewController.swift */; };
+		13BED44501FEDEBAA4DD7387 /* MonitoringSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 552E77F8028B8361415F5803 /* MonitoringSession.swift */; };
+		15567FA030FDF85DD9809DD7 /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDB735C21EF8C30218B52A55 /* History.swift */; };
+		313FAB8F39EA68D195D5133E /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 69F4FC071C28827300FB6DA7 /* LaunchScreen.storyboard */; };
+		346ADB18849339E8A9EBE510 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CB2A2E531E7BE46400E5D9AC /* Images.xcassets */; };
+		46D18A7B7B587F417A9D5F67 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CB2A2E531E7BE46400E5D9AC /* Images.xcassets */; };
 		6977875F1C288B0500CB13AF /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6977875E1C288B0500CB13AF /* SystemConfiguration.framework */; };
 		697787611C288B1B00CB13AF /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 697787601C288B1B00CB13AF /* CoreMotion.framework */; };
 		69F276901C29CAF8009A7126 /* LandingTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 69F2768F1C29CAF8009A7126 /* LandingTableViewController.m */; };
@@ -16,6 +22,14 @@
 		69F4FBFE1C28827300FB6DA7 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 69F4FBFD1C28827300FB6DA7 /* AppDelegate.m */; };
 		69F4FC041C28827300FB6DA7 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 69F4FC021C28827300FB6DA7 /* Main.storyboard */; };
 		69F4FC091C28827300FB6DA7 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 69F4FC071C28827300FB6DA7 /* LaunchScreen.storyboard */; };
+		6AE9FC289A4B5A200460103B /* History.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDB735C21EF8C30218B52A55 /* History.swift */; };
+		7048AA785140A6DA0EC4AFA0 /* Permissions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6FD13D589DD23C85B1A0012 /* Permissions.swift */; };
+		81210D5909F9C6BCFDEB7998 /* ExampleDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94DC33C9FA5976DE50688056 /* ExampleDelegate.swift */; };
+		883AE2FE564D2A2D45AABD5F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55353F9EA627E65D3F17FF9F /* AppDelegate.swift */; };
+		8C3A10FE1C28827300FB6DA7 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C3A10FD1C28827300FB6DA7 /* SceneDelegate.m */; };
+		AE9F620234A72955CFC85683 /* ExampleDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94DC33C9FA5976DE50688056 /* ExampleDelegate.swift */; };
+		B1461E1032DDC8741E2FC150 /* ExampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A635A7CCE44E62A3528700CB /* ExampleApp.swift */; };
+		BBF74937E8CA7DD38CBAF33B /* Pods_TLKitExampleSwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0315ECF49704503F47F27522 /* Pods_TLKitExampleSwiftUI.framework */; };
 		CB2A2E541E7BE46400E5D9AC /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CB2A2E531E7BE46400E5D9AC /* Images.xcassets */; };
 		CB6073E01FD7FACD00B88242 /* TelematicsTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CB6073DF1FD7FACD00B88242 /* TelematicsTableViewController.m */; };
 		CB6073E31FD802C900B88242 /* TelematicsCell.m in Sources */ = {isa = PBXBuildFile; fileRef = CB6073E21FD802C900B88242 /* TelematicsCell.m */; };
@@ -28,11 +42,27 @@
 		CBEA101A1EB218C100DAC826 /* TLLocation+Format.m in Sources */ = {isa = PBXBuildFile; fileRef = CBEA10191EB218C100DAC826 /* TLLocation+Format.m */; };
 		CBEA101D1EB21BB500DAC826 /* CLLocation+Format.m in Sources */ = {isa = PBXBuildFile; fileRef = CBEA101C1EB21BB500DAC826 /* CLLocation+Format.m */; };
 		CBEA10201EB21FDE00DAC826 /* LocationCell.m in Sources */ = {isa = PBXBuildFile; fileRef = CBEA101F1EB21FDE00DAC826 /* LocationCell.m */; };
-		F2CE80A6706659047612E5DC /* Pods_TLKitExample.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FBA99DD464C6232FA0E41124 /* Pods_TLKitExample.framework */; };
+		CCCDC23AEF57F17E4E6125D2 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 02D67E15A025CC59023F9C74 /* Foundation.framework */; };
+		CCE0BB0F0D8A230163CBDD9F /* Pods_TLKitExampleSwift.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B5690E4CFFB10BF14DB7DB5A /* Pods_TLKitExampleSwift.framework */; };
+		DC5F92BF7830154B78F54FC4 /* MonitoringSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 552E77F8028B8361415F5803 /* MonitoringSession.swift */; };
+		EA2CBD730781E1701C51FBF6 /* Permissions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6FD13D589DD23C85B1A0012 /* Permissions.swift */; };
+		EA7077775BB1B1B51954D97F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 02D67E15A025CC59023F9C74 /* Foundation.framework */; };
+		EED99CB386C9DDDED3E5FC05 /* Pods_TLKitExampleObjc.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D271535A813874FBC69A6FA6 /* Pods_TLKitExampleObjc.framework */; };
+		F0A3AB620B7197757429491E /* MonitoringSession.m in Sources */ = {isa = PBXBuildFile; fileRef = FF74C3F1E2834BCD93C5A4AD /* MonitoringSession.m */; };
+		F19FCE000C6B89E9438D6C54 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 69F4FC071C28827300FB6DA7 /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		288780D36DEB91D2F2E67244 /* Pods-TLKitExample.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TLKitExample.debug.xcconfig"; path = "Pods/Target Support Files/Pods-TLKitExample/Pods-TLKitExample.debug.xcconfig"; sourceTree = "<group>"; };
+		02D67E15A025CC59023F9C74 /* Foundation.framework */ = {isa = PBXFileReference; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		0315ECF49704503F47F27522 /* Pods_TLKitExampleSwiftUI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_TLKitExampleSwiftUI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		070CFC18E88B19FFC3BF3C42 /* Examples.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Examples.xcconfig; sourceTree = "<group>"; };
+		13652598B6976BD18D58D4A5 /* Pods-TLKitExampleSwiftUI.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TLKitExampleSwiftUI.debug.xcconfig"; path = "Target Support Files/Pods-TLKitExampleSwiftUI/Pods-TLKitExampleSwiftUI.debug.xcconfig"; sourceTree = "<group>"; };
+		280882023812C82707754A42 /* MonitoringSession.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = MonitoringSession.h; sourceTree = "<group>"; };
+		4F7F6996E5039300445CE103 /* Pods-TLKitExampleObjc.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TLKitExampleObjc.release.xcconfig"; path = "Target Support Files/Pods-TLKitExampleObjc/Pods-TLKitExampleObjc.release.xcconfig"; sourceTree = "<group>"; };
+		552E77F8028B8361415F5803 /* MonitoringSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MonitoringSession.swift; sourceTree = "<group>"; };
+		55353F9EA627E65D3F17FF9F /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		5E93F9A10D38EEF1CE4EBA60 /* Pods-TLKitExampleObjc.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TLKitExampleObjc.debug.xcconfig"; path = "Target Support Files/Pods-TLKitExampleObjc/Pods-TLKitExampleObjc.debug.xcconfig"; sourceTree = "<group>"; };
+		67B93C9E1B2B99F2456B348E /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		6977875E1C288B0500CB13AF /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
 		697787601C288B1B00CB13AF /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
 		69F2768E1C29CAF8009A7126 /* LandingTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LandingTableViewController.h; sourceTree = "<group>"; };
@@ -41,14 +71,23 @@
 		69F276961C29D791009A7126 /* TripsTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TripsTableViewController.m; sourceTree = "<group>"; };
 		69F276A11C29DC38009A7126 /* LocationsTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LocationsTableViewController.h; sourceTree = "<group>"; };
 		69F276A21C29DC38009A7126 /* LocationsTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LocationsTableViewController.m; sourceTree = "<group>"; };
-		69F4FBF61C28827300FB6DA7 /* TLKitExample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TLKitExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		69F4FBF61C28827300FB6DA7 /* TLKitExampleObjc.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TLKitExampleObjc.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		69F4FBFA1C28827300FB6DA7 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		69F4FBFC1C28827300FB6DA7 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		69F4FBFD1C28827300FB6DA7 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
 		69F4FC031C28827300FB6DA7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		69F4FC081C28827300FB6DA7 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		69F4FC0A1C28827300FB6DA7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		91CDCFF3241EEF3CA24AFC0C /* Pods-TLKitExample.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TLKitExample.release.xcconfig"; path = "Pods/Target Support Files/Pods-TLKitExample/Pods-TLKitExample.release.xcconfig"; sourceTree = "<group>"; };
+		6F98FA177652C9899B736A09 /* DashboardViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DashboardViewController.swift; sourceTree = "<group>"; };
+		767E723EA4C1F57218E9ACE2 /* Pods-TLKitExampleSwiftUI.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TLKitExampleSwiftUI.release.xcconfig"; path = "Target Support Files/Pods-TLKitExampleSwiftUI/Pods-TLKitExampleSwiftUI.release.xcconfig"; sourceTree = "<group>"; };
+		7C16C748605BE8A2F600841E /* Pods-TLKitExampleSwift.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TLKitExampleSwift.debug.xcconfig"; path = "Target Support Files/Pods-TLKitExampleSwift/Pods-TLKitExampleSwift.debug.xcconfig"; sourceTree = "<group>"; };
+		8C3A10FC1C28827300FB6DA7 /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
+		8C3A10FD1C28827300FB6DA7 /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
+		94DC33C9FA5976DE50688056 /* ExampleDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExampleDelegate.swift; sourceTree = "<group>"; };
+		A635A7CCE44E62A3528700CB /* ExampleApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExampleApp.swift; sourceTree = "<group>"; };
+		A6FD13D589DD23C85B1A0012 /* Permissions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Permissions.swift; sourceTree = "<group>"; };
+		AFD742477489AED86A735E8A /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B5690E4CFFB10BF14DB7DB5A /* Pods_TLKitExampleSwift.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_TLKitExampleSwift.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		CB2A2E531E7BE46400E5D9AC /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		CB4DCE912E9EAFA100EA6CA4 /* TLKitExample.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TLKitExample.entitlements; sourceTree = "<group>"; };
 		CB6073DE1FD7FACD00B88242 /* TelematicsTableViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TelematicsTableViewController.h; sourceTree = "<group>"; };
@@ -73,7 +112,13 @@
 		CBEA101C1EB21BB500DAC826 /* CLLocation+Format.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "CLLocation+Format.m"; sourceTree = "<group>"; };
 		CBEA101E1EB21FDE00DAC826 /* LocationCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LocationCell.h; sourceTree = "<group>"; };
 		CBEA101F1EB21FDE00DAC826 /* LocationCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LocationCell.m; sourceTree = "<group>"; };
-		FBA99DD464C6232FA0E41124 /* Pods_TLKitExample.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_TLKitExample.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		CDB735C21EF8C30218B52A55 /* History.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = History.swift; sourceTree = "<group>"; };
+		CF242631CBEB62E78D331D36 /* TLKitExampleSwiftUI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TLKitExampleSwiftUI.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D271535A813874FBC69A6FA6 /* Pods_TLKitExampleObjc.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_TLKitExampleObjc.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		D8C23F56D4DFF28540861768 /* Pods-TLKitExampleSwift.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TLKitExampleSwift.release.xcconfig"; path = "Target Support Files/Pods-TLKitExampleSwift/Pods-TLKitExampleSwift.release.xcconfig"; sourceTree = "<group>"; };
+		E81FB9A16533A2C1426BA685 /* TLKitExampleSwift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TLKitExampleSwift.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F5701DBE8916C65AA51D6A9A /* BridgingHeader.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = BridgingHeader.h; sourceTree = "<group>"; };
+		FF74C3F1E2834BCD93C5A4AD /* MonitoringSession.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = MonitoringSession.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -83,43 +128,88 @@
 			files = (
 				697787611C288B1B00CB13AF /* CoreMotion.framework in Frameworks */,
 				6977875F1C288B0500CB13AF /* SystemConfiguration.framework in Frameworks */,
-				F2CE80A6706659047612E5DC /* Pods_TLKitExample.framework in Frameworks */,
+				EED99CB386C9DDDED3E5FC05 /* Pods_TLKitExampleObjc.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ADD5E933FCD57E6A6659BFCD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CCCDC23AEF57F17E4E6125D2 /* Foundation.framework in Frameworks */,
+				BBF74937E8CA7DD38CBAF33B /* Pods_TLKitExampleSwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CE6EFFA81931091DB35D34E7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EA7077775BB1B1B51954D97F /* Foundation.framework in Frameworks */,
+				CCE0BB0F0D8A230163CBDD9F /* Pods_TLKitExampleSwift.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		099B0A408C7C7F48ED682332 /* Pods */ = {
+		2FE0E963CF51D6101BFB7DCC /* App Lifecycle */ = {
 			isa = PBXGroup;
 			children = (
-				288780D36DEB91D2F2E67244 /* Pods-TLKitExample.debug.xcconfig */,
-				91CDCFF3241EEF3CA24AFC0C /* Pods-TLKitExample.release.xcconfig */,
+				69F4FBFA1C28827300FB6DA7 /* main.m */,
+				69F4FBFC1C28827300FB6DA7 /* AppDelegate.h */,
+				69F4FBFD1C28827300FB6DA7 /* AppDelegate.m */,
+				8C3A10FC1C28827300FB6DA7 /* SceneDelegate.h */,
+				8C3A10FD1C28827300FB6DA7 /* SceneDelegate.m */,
 			);
-			name = Pods;
+			name = "App Lifecycle";
 			sourceTree = "<group>";
 		};
-		69F276911C29CB11009A7126 /* Frameworks */ = {
+		3448A74B441A47CFA38021F5 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				69F2768E1C29CAF8009A7126 /* LandingTableViewController.h */,
+				69F2768F1C29CAF8009A7126 /* LandingTableViewController.m */,
+				69F4FC021C28827300FB6DA7 /* Main.storyboard */,
+			);
+			name = Dashboard;
+			sourceTree = "<group>";
+		};
+		3A510817D4934C239F96A9AC /* Permissions */ = {
+			isa = PBXGroup;
+			children = (
+				CBBFD3E32A27833800E74445 /* CLLocationManager+TLKit.h */,
+				CBBFD3E42A27833800E74445 /* CLLocationManager+TLKit.m */,
+				CBBFD3E62A27841A00E74445 /* CMMotionActivityManager+TLKit.h */,
+				CBBFD3E72A27841A00E74445 /* CMMotionActivityManager+TLKit.m */,
+			);
+			name = Permissions;
+			sourceTree = "<group>";
+		};
+		4E839C0778CFDA7BD06B9460 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				697787601C288B1B00CB13AF /* CoreMotion.framework */,
 				6977875E1C288B0500CB13AF /* SystemConfiguration.framework */,
-				FBA99DD464C6232FA0E41124 /* Pods_TLKitExample.framework */,
+				A0114A91E3B677F0AECD3466 /* iOS */,
+				D271535A813874FBC69A6FA6 /* Pods_TLKitExampleObjc.framework */,
+				B5690E4CFFB10BF14DB7DB5A /* Pods_TLKitExampleSwift.framework */,
+				0315ECF49704503F47F27522 /* Pods_TLKitExampleSwiftUI.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		69F276991C29D7F7009A7126 /* TLKit Features */ = {
+		69F276991C29D7F7009A7126 /* History */ = {
 			isa = PBXGroup;
 			children = (
-				69F2769C1C29D847009A7126 /* Location Monitoring */,
-				69F2769A1C29D816009A7126 /* Drive Monitoring */,
-				CB6073DD1FD7FA8E00B88242 /* Telematics Monitoring */,
+				69F2769A1C29D816009A7126 /* Trips */,
+				CB6073DD1FD7FA8E00B88242 /* Driving Events */,
+				69F2769C1C29D847009A7126 /* Locations */,
 			);
-			name = "TLKit Features";
+			name = History;
 			sourceTree = "<group>";
 		};
-		69F2769A1C29D816009A7126 /* Drive Monitoring */ = {
+		69F2769A1C29D816009A7126 /* Trips */ = {
 			isa = PBXGroup;
 			children = (
 				69F276951C29D791009A7126 /* TripsTableViewController.h */,
@@ -127,10 +217,10 @@
 				CBEA100B1EB1F97800DAC826 /* TripCell.h */,
 				CBEA100C1EB1F97800DAC826 /* TripCell.m */,
 			);
-			name = "Drive Monitoring";
+			name = Trips;
 			sourceTree = "<group>";
 		};
-		69F2769C1C29D847009A7126 /* Location Monitoring */ = {
+		69F2769C1C29D847009A7126 /* Locations */ = {
 			isa = PBXGroup;
 			children = (
 				69F276A11C29DC38009A7126 /* LocationsTableViewController.h */,
@@ -138,55 +228,118 @@
 				CBEA101E1EB21FDE00DAC826 /* LocationCell.h */,
 				CBEA101F1EB21FDE00DAC826 /* LocationCell.m */,
 			);
-			name = "Location Monitoring";
+			name = Locations;
 			sourceTree = "<group>";
 		};
 		69F4FBED1C28827200FB6DA7 = {
 			isa = PBXGroup;
 			children = (
-				69F4FBF81C28827300FB6DA7 /* TLKitExample */,
-				69F276911C29CB11009A7126 /* Frameworks */,
+				69F4FBF81C28827300FB6DA7 /* Objective-C · UIKit */,
+				6C3C7702A102A62D5F3B0F70 /* SwiftUIKit */,
+				95921217CE9C7BCAF580F394 /* SwiftUI */,
+				C827EF7E719282514E54BA1A /* Swift · Shared */,
+				69F4FBF91C28827300FB6DA7 /* Shared Resources */,
+				B914CD352BC238549750C7EC /* Configuration */,
+				F2AF18445443BC7173F76F7A /* Pods */,
+				4E839C0778CFDA7BD06B9460 /* Frameworks */,
 				69F4FBF71C28827300FB6DA7 /* Products */,
-				099B0A408C7C7F48ED682332 /* Pods */,
 			);
 			sourceTree = "<group>";
 		};
 		69F4FBF71C28827300FB6DA7 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				69F4FBF61C28827300FB6DA7 /* TLKitExample.app */,
+				69F4FBF61C28827300FB6DA7 /* TLKitExampleObjc.app */,
+				E81FB9A16533A2C1426BA685 /* TLKitExampleSwift.app */,
+				CF242631CBEB62E78D331D36 /* TLKitExampleSwiftUI.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		69F4FBF81C28827300FB6DA7 /* TLKitExample */ = {
+		69F4FBF81C28827300FB6DA7 /* Objective-C · UIKit */ = {
 			isa = PBXGroup;
 			children = (
-				CB4DCE912E9EAFA100EA6CA4 /* TLKitExample.entitlements */,
-				69F4FBFC1C28827300FB6DA7 /* AppDelegate.h */,
-				69F4FBFD1C28827300FB6DA7 /* AppDelegate.m */,
-				69F4FC071C28827300FB6DA7 /* LaunchScreen.storyboard */,
-				69F4FC021C28827300FB6DA7 /* Main.storyboard */,
-				69F2768E1C29CAF8009A7126 /* LandingTableViewController.h */,
-				69F2768F1C29CAF8009A7126 /* LandingTableViewController.m */,
-				69F276991C29D7F7009A7126 /* TLKit Features */,
-				CBEA100E1EB210A200DAC826 /* Helpers */,
-				69F4FBF91C28827300FB6DA7 /* Supporting Files */,
+				2FE0E963CF51D6101BFB7DCC /* App Lifecycle */,
+				3448A74B441A47CFA38021F5 /* Dashboard */,
+				83778C27E7955767458E5FFC /* Monitoring */,
+				3A510817D4934C239F96A9AC /* Permissions */,
+				69F276991C29D7F7009A7126 /* History */,
+				CBEA100E1EB210A200DAC826 /* Formatting */,
+				69F4FC0A1C28827300FB6DA7 /* Info.plist */,
 			);
+			name = "Objective-C · UIKit";
 			path = TLKitExample;
 			sourceTree = "<group>";
 		};
-		69F4FBF91C28827300FB6DA7 /* Supporting Files */ = {
+		69F4FBF91C28827300FB6DA7 /* Shared Resources */ = {
 			isa = PBXGroup;
 			children = (
-				69F4FBFA1C28827300FB6DA7 /* main.m */,
-				69F4FC0A1C28827300FB6DA7 /* Info.plist */,
 				CB2A2E531E7BE46400E5D9AC /* Images.xcassets */,
+				69F4FC071C28827300FB6DA7 /* LaunchScreen.storyboard */,
+				CB4DCE912E9EAFA100EA6CA4 /* TLKitExample.entitlements */,
 			);
-			name = "Supporting Files";
+			name = "Shared Resources";
+			path = TLKitExample;
 			sourceTree = "<group>";
 		};
-		CB6073DD1FD7FA8E00B88242 /* Telematics Monitoring */ = {
+		6C3C7702A102A62D5F3B0F70 /* SwiftUIKit */ = {
+			isa = PBXGroup;
+			children = (
+				55353F9EA627E65D3F17FF9F /* AppDelegate.swift */,
+				6F98FA177652C9899B736A09 /* DashboardViewController.swift */,
+				67B93C9E1B2B99F2456B348E /* Info.plist */,
+			);
+			path = SwiftUIKit;
+			sourceTree = "<group>";
+		};
+		83778C27E7955767458E5FFC /* Monitoring */ = {
+			isa = PBXGroup;
+			children = (
+				280882023812C82707754A42 /* MonitoringSession.h */,
+				FF74C3F1E2834BCD93C5A4AD /* MonitoringSession.m */,
+			);
+			name = Monitoring;
+			sourceTree = "<group>";
+		};
+		95921217CE9C7BCAF580F394 /* SwiftUI */ = {
+			isa = PBXGroup;
+			children = (
+				A635A7CCE44E62A3528700CB /* ExampleApp.swift */,
+				AFD742477489AED86A735E8A /* Info.plist */,
+			);
+			path = SwiftUI;
+			sourceTree = "<group>";
+		};
+		A0114A91E3B677F0AECD3466 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				02D67E15A025CC59023F9C74 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		B914CD352BC238549750C7EC /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				070CFC18E88B19FFC3BF3C42 /* Examples.xcconfig */,
+			);
+			path = Configuration;
+			sourceTree = "<group>";
+		};
+		C827EF7E719282514E54BA1A /* Swift · Shared */ = {
+			isa = PBXGroup;
+			children = (
+				F5701DBE8916C65AA51D6A9A /* BridgingHeader.h */,
+				94DC33C9FA5976DE50688056 /* ExampleDelegate.swift */,
+				CDB735C21EF8C30218B52A55 /* History.swift */,
+				552E77F8028B8361415F5803 /* MonitoringSession.swift */,
+				A6FD13D589DD23C85B1A0012 /* Permissions.swift */,
+			);
+			name = "Swift · Shared";
+			path = SwiftShared;
+			sourceTree = "<group>";
+		};
+		CB6073DD1FD7FA8E00B88242 /* Driving Events */ = {
 			isa = PBXGroup;
 			children = (
 				CB6073DE1FD7FACD00B88242 /* TelematicsTableViewController.h */,
@@ -194,50 +347,94 @@
 				CB6073E11FD802C900B88242 /* TelematicsCell.h */,
 				CB6073E21FD802C900B88242 /* TelematicsCell.m */,
 			);
-			name = "Telematics Monitoring";
+			name = "Driving Events";
 			sourceTree = "<group>";
 		};
-		CBEA100E1EB210A200DAC826 /* Helpers */ = {
+		CBEA100E1EB210A200DAC826 /* Formatting */ = {
 			isa = PBXGroup;
 			children = (
-				CBEA100F1EB211B900DAC826 /* NSDate+Format.h */,
-				CBEA10101EB211B900DAC826 /* NSDate+Format.m */,
-				CBEA10151EB2153F00DAC826 /* TLTrip+Format.h */,
-				CBEA10161EB2153F00DAC826 /* TLTrip+Format.m */,
-				CBEA10181EB218C100DAC826 /* TLLocation+Format.h */,
-				CBEA10191EB218C100DAC826 /* TLLocation+Format.m */,
 				CBEA101B1EB21BB500DAC826 /* CLLocation+Format.h */,
 				CBEA101C1EB21BB500DAC826 /* CLLocation+Format.m */,
+				CBEA100F1EB211B900DAC826 /* NSDate+Format.h */,
+				CBEA10101EB211B900DAC826 /* NSDate+Format.m */,
+				CBEA10181EB218C100DAC826 /* TLLocation+Format.h */,
+				CBEA10191EB218C100DAC826 /* TLLocation+Format.m */,
 				CB6073E41FD8253E00B88242 /* TLTelematicsEvent+Format.h */,
 				CB6073E51FD8253E00B88242 /* TLTelematicsEvent+Format.m */,
-				CBBFD3E32A27833800E74445 /* CLLocationManager+TLKit.h */,
-				CBBFD3E42A27833800E74445 /* CLLocationManager+TLKit.m */,
-				CBBFD3E62A27841A00E74445 /* CMMotionActivityManager+TLKit.h */,
-				CBBFD3E72A27841A00E74445 /* CMMotionActivityManager+TLKit.m */,
+				CBEA10151EB2153F00DAC826 /* TLTrip+Format.h */,
+				CBEA10161EB2153F00DAC826 /* TLTrip+Format.m */,
 			);
-			name = Helpers;
+			name = Formatting;
+			sourceTree = "<group>";
+		};
+		F2AF18445443BC7173F76F7A /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				5E93F9A10D38EEF1CE4EBA60 /* Pods-TLKitExampleObjc.debug.xcconfig */,
+				4F7F6996E5039300445CE103 /* Pods-TLKitExampleObjc.release.xcconfig */,
+				D8C23F56D4DFF28540861768 /* Pods-TLKitExampleSwift.release.xcconfig */,
+				7C16C748605BE8A2F600841E /* Pods-TLKitExampleSwift.debug.xcconfig */,
+				767E723EA4C1F57218E9ACE2 /* Pods-TLKitExampleSwiftUI.release.xcconfig */,
+				13652598B6976BD18D58D4A5 /* Pods-TLKitExampleSwiftUI.debug.xcconfig */,
+			);
+			path = Pods;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		69F4FBF51C28827300FB6DA7 /* TLKitExample */ = {
+		69F4FBF51C28827300FB6DA7 /* TLKitExampleObjc */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 69F4FC231C28827300FB6DA7 /* Build configuration list for PBXNativeTarget "TLKitExample" */;
+			buildConfigurationList = 69F4FC231C28827300FB6DA7 /* Build configuration list for PBXNativeTarget "TLKitExampleObjc" */;
 			buildPhases = (
-				7373ADC9E0550FD87F74EDFB /* [CP] Check Pods Manifest.lock */,
+				CBDFBE5ED2F903E672AADDF8 /* [CP] Check Pods Manifest.lock */,
 				69F4FBF21C28827300FB6DA7 /* Sources */,
 				69F4FBF31C28827300FB6DA7 /* Frameworks */,
 				69F4FBF41C28827300FB6DA7 /* Resources */,
-				1FD701E190F90D366F53A8CF /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = TLKitExample;
-			productName = TestApp;
-			productReference = 69F4FBF61C28827300FB6DA7 /* TLKitExample.app */;
+			name = TLKitExampleObjc;
+			productName = TLKitExampleObjc;
+			productReference = 69F4FBF61C28827300FB6DA7 /* TLKitExampleObjc.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C122FC2CB7DA82A4727E1B42 /* TLKitExampleSwift */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4DC15A8DE658E59D7A33F997 /* Build configuration list for PBXNativeTarget "TLKitExampleSwift" */;
+			buildPhases = (
+				5112632E72A06EED58925AE2 /* [CP] Check Pods Manifest.lock */,
+				31C8627CED1C7884953AE4CD /* Sources */,
+				CE6EFFA81931091DB35D34E7 /* Frameworks */,
+				6C23B843CABC88DCA96A29BB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TLKitExampleSwift;
+			productName = TLKitExampleSwift;
+			productReference = E81FB9A16533A2C1426BA685 /* TLKitExampleSwift.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EB2D6026D7BE5D1C297CCEDA /* TLKitExampleSwiftUI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D08367784326D4CF003B8E42 /* Build configuration list for PBXNativeTarget "TLKitExampleSwiftUI" */;
+			buildPhases = (
+				D6388EE848C38C99498A9277 /* [CP] Check Pods Manifest.lock */,
+				E308D553BAF76004D865C6C5 /* Sources */,
+				ADD5E933FCD57E6A6659BFCD /* Frameworks */,
+				C1149E4582569A6326A6C363 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TLKitExampleSwiftUI;
+			productName = TLKitExampleSwiftUI;
+			productReference = CF242631CBEB62E78D331D36 /* TLKitExampleSwiftUI.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -246,12 +443,12 @@
 		69F4FBEE1C28827200FB6DA7 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 1330;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2730;
 				ORGANIZATIONNAME = TL;
 				TargetAttributes = {
 					69F4FBF51C28827300FB6DA7 = {
 						CreatedOnToolsVersion = 7.2;
-						DevelopmentTeam = 982658W9N5;
 						LastSwiftMigration = 0830;
 						SystemCapabilities = {
 							com.apple.BackgroundModes = {
@@ -274,7 +471,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				69F4FBF51C28827300FB6DA7 /* TLKitExample */,
+				69F4FBF51C28827300FB6DA7 /* TLKitExampleObjc */,
+				C122FC2CB7DA82A4727E1B42 /* TLKitExampleSwift */,
+				EB2D6026D7BE5D1C297CCEDA /* TLKitExampleSwiftUI */,
 			);
 		};
 /* End PBXProject section */
@@ -290,39 +489,87 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		6C23B843CABC88DCA96A29BB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F19FCE000C6B89E9438D6C54 /* LaunchScreen.storyboard in Resources */,
+				46D18A7B7B587F417A9D5F67 /* Images.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1149E4582569A6326A6C363 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				313FAB8F39EA68D195D5133E /* LaunchScreen.storyboard in Resources */,
+				346ADB18849339E8A9EBE510 /* Images.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		1FD701E190F90D366F53A8CF /* [CP] Embed Pods Frameworks */ = {
+		5112632E72A06EED58925AE2 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-TLKitExample/Pods-TLKitExample-frameworks.sh",
-				"${BUILT_PRODUCTS_DIR}/SVProgressHUD/SVProgressHUD.framework",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SVProgressHUD.framework",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-TLKitExample/Pods-TLKitExample-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		7373ADC9E0550FD87F74EDFB /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+			inputFileListPaths = (
 			);
 			inputPaths = (
 				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
 				"${PODS_ROOT}/Manifest.lock",
 			);
 			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-TLKitExample-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-TLKitExampleSwift-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		CBDFBE5ED2F903E672AADDF8 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-TLKitExampleObjc-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		D6388EE848C38C99498A9277 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-TLKitExampleSwiftUI-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -332,12 +579,26 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		31C8627CED1C7884953AE4CD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AE9F620234A72955CFC85683 /* ExampleDelegate.swift in Sources */,
+				6AE9FC289A4B5A200460103B /* History.swift in Sources */,
+				DC5F92BF7830154B78F54FC4 /* MonitoringSession.swift in Sources */,
+				EA2CBD730781E1701C51FBF6 /* Permissions.swift in Sources */,
+				883AE2FE564D2A2D45AABD5F /* AppDelegate.swift in Sources */,
+				0342D1E6CC77C233263B7E85 /* DashboardViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		69F4FBF21C28827300FB6DA7 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				CBEA100D1EB1F97800DAC826 /* TripCell.m in Sources */,
 				69F4FBFE1C28827300FB6DA7 /* AppDelegate.m in Sources */,
+				8C3A10FE1C28827300FB6DA7 /* SceneDelegate.m in Sources */,
 				69F4FBFB1C28827300FB6DA7 /* main.m in Sources */,
 				69F276971C29D791009A7126 /* TripsTableViewController.m in Sources */,
 				CB6073E61FD8253E00B88242 /* TLTelematicsEvent+Format.m in Sources */,
@@ -352,6 +613,19 @@
 				CBEA10171EB2153F00DAC826 /* TLTrip+Format.m in Sources */,
 				69F276A31C29DC38009A7126 /* LocationsTableViewController.m in Sources */,
 				CB6073E31FD802C900B88242 /* TelematicsCell.m in Sources */,
+				F0A3AB620B7197757429491E /* MonitoringSession.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E308D553BAF76004D865C6C5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				81210D5909F9C6BCFDEB7998 /* ExampleDelegate.swift in Sources */,
+				15567FA030FDF85DD9809DD7 /* History.swift in Sources */,
+				13BED44501FEDEBAA4DD7387 /* MonitoringSession.swift in Sources */,
+				7048AA785140A6DA0EC4AFA0 /* Permissions.swift in Sources */,
+				B1461E1032DDC8741E2FC150 /* ExampleApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -377,8 +651,81 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		097D773D2D4D85DCD98696F1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 767E723EA4C1F57218E9ACE2 /* Pods-TLKitExampleSwiftUI.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TLKitExample/TLKitExample.entitlements;
+				INFOPLIST_FILE = SwiftUI/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = SwiftShared/BridgingHeader.h;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		314E4BEC36DED659E4C82265 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 13652598B6976BD18D58D4A5 /* Pods-TLKitExampleSwiftUI.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TLKitExample/TLKitExample.entitlements;
+				INFOPLIST_FILE = SwiftUI/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = SwiftShared/BridgingHeader.h;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		3EE5EFED23C99AA0BB3B7418 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D8C23F56D4DFF28540861768 /* Pods-TLKitExampleSwift.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TLKitExample/TLKitExample.entitlements;
+				INFOPLIST_FILE = SwiftUIKit/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = SwiftShared/BridgingHeader.h;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		516B0BDCFF280A46E70569E0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7C16C748605BE8A2F600841E /* Pods-TLKitExampleSwift.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TLKitExample/TLKitExample.entitlements;
+				INFOPLIST_FILE = SwiftUIKit/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OBJC_BRIDGING_HEADER = SwiftShared/BridgingHeader.h;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
 		69F4FC211C28827300FB6DA7 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 070CFC18E88B19FFC3BF3C42 /* Examples.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
@@ -406,6 +753,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -423,16 +771,18 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = "-all_load";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 			};
 			name = Debug;
 		};
 		69F4FC221C28827300FB6DA7 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 070CFC18E88B19FFC3BF3C42 /* Examples.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
@@ -460,6 +810,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -471,62 +822,68 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = "-all_load";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
 		69F4FC241C28827300FB6DA7 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 288780D36DEB91D2F2E67244 /* Pods-TLKitExample.debug.xcconfig */;
+			baseConfigurationReference = 5E93F9A10D38EEF1CE4EBA60 /* Pods-TLKitExampleObjc.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = TLKitExample/TLKitExample.entitlements;
-				DEVELOPMENT_TEAM = 982658W9N5;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
 				);
 				INFOPLIST_FILE = "$(SRCROOT)/TLKitExample/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.tourmalinelabs.TLKitExample;
-				PRODUCT_NAME = TLKitExample;
-				SWIFT_OBJC_BRIDGING_HEADER = "TLKitExample/TLKitExample-Bridging-Header.h";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 3.0;
 			};
 			name = Debug;
 		};
 		69F4FC251C28827300FB6DA7 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 91CDCFF3241EEF3CA24AFC0C /* Pods-TLKitExample.release.xcconfig */;
+			baseConfigurationReference = 4F7F6996E5039300445CE103 /* Pods-TLKitExampleObjc.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = TLKitExample/TLKitExample.entitlements;
-				DEVELOPMENT_TEAM = 982658W9N5;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)",
 				);
 				INFOPLIST_FILE = "$(SRCROOT)/TLKitExample/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.tourmalinelabs.TLKitExample;
-				PRODUCT_NAME = TLKitExample;
-				SWIFT_OBJC_BRIDGING_HEADER = "TLKitExample/TLKitExample-Bridging-Header.h";
-				SWIFT_VERSION = 3.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		4DC15A8DE658E59D7A33F997 /* Build configuration list for PBXNativeTarget "TLKitExampleSwift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3EE5EFED23C99AA0BB3B7418 /* Release */,
+				516B0BDCFF280A46E70569E0 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		69F4FBF11C28827200FB6DA7 /* Build configuration list for PBXProject "TLKitExample" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -536,11 +893,20 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		69F4FC231C28827300FB6DA7 /* Build configuration list for PBXNativeTarget "TLKitExample" */ = {
+		69F4FC231C28827300FB6DA7 /* Build configuration list for PBXNativeTarget "TLKitExampleObjc" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				69F4FC241C28827300FB6DA7 /* Debug */,
 				69F4FC251C28827300FB6DA7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D08367784326D4CF003B8E42 /* Build configuration list for PBXNativeTarget "TLKitExampleSwiftUI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				097D773D2D4D85DCD98696F1 /* Release */,
+				314E4BEC36DED659E4C82265 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

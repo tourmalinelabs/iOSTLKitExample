@@ -1,5 +1,6 @@
 /* *****************************************************************************
- * Copyright 2023 Tourmaline Labs, Inc. All rights reserved.
+ * TripCell.m
+ * Copyright 2026 Tourmaline Labs, Inc. All rights reserved.
  * Confidential & Proprietary - Tourmaline Labs, Inc. ("TLI")
  *
  * The party receiving this software directly from TLI (the "Recipient")
@@ -22,44 +23,34 @@
 #import "TripCell.h"
 #import "TLTrip+Format.h"
 
-#import <TLKit/TLTrip.h>
-#import <TLKit/TLActivityManager.h>
-
 @interface TripCell ()
-// IBOutlets
-@property (weak,   nonatomic) IBOutlet UILabel  *labelDriveId;
-@property (weak,   nonatomic) IBOutlet UILabel  *labelActivityType;
-@property (weak,   nonatomic) IBOutlet UILabel  *labelActivityState;
-@property (weak,   nonatomic) IBOutlet UILabel  *labelAnalysisState;
-@property (weak,   nonatomic) IBOutlet UILabel  *labelDistance;
-@property (weak,   nonatomic) IBOutlet UILabel  *labelStartTime;
-@property (weak,   nonatomic) IBOutlet UILabel  *labelEndTime;
-@property (weak,   nonatomic) IBOutlet UILabel  *labelStartLocation;
-@property (weak,   nonatomic) IBOutlet UILabel  *labelEndLocation;
-@property (weak,   nonatomic) IBOutlet UILabel  *labelStartAddress;
-@property (weak,   nonatomic) IBOutlet UILabel  *labelEndAddress;
+@property (nonatomic, weak) IBOutlet UILabel *labelDriveId;
+@property (nonatomic, weak) IBOutlet UILabel *labelActivityType;
+@property (nonatomic, weak) IBOutlet UILabel *labelActivityState;
+@property (nonatomic, weak) IBOutlet UILabel *labelAnalysisState;
+@property (nonatomic, weak) IBOutlet UILabel *labelDistance;
+@property (nonatomic, weak) IBOutlet UILabel *labelStartTime;
+@property (nonatomic, weak) IBOutlet UILabel *labelEndTime;
+@property (nonatomic, weak) IBOutlet UILabel *labelStartLocation;
+@property (nonatomic, weak) IBOutlet UILabel *labelEndLocation;
+@property (nonatomic, weak) IBOutlet UILabel *labelStartAddress;
+@property (nonatomic, weak) IBOutlet UILabel *labelEndAddress;
 @end
 
 @implementation TripCell
 
-- (void)awakeFromNib {
-    [super awakeFromNib];
-}
-
-#pragma mark - Public
-
 - (void)configureCellWithTrip:(TLTrip *)trip {
-    self.labelDriveId.text       = trip.formattedID;
-    self.labelActivityType.text  = trip.formattedType;
+    self.labelDriveId.text = trip.formattedID;
+    self.labelActivityType.text = trip.formattedType;
     self.labelActivityState.text = trip.formattedState;
     self.labelAnalysisState.text = trip.formattedAnalysisState;
-    self.labelDistance.text      = trip.formattedDistance;
-    self.labelStartTime.text     = trip.formattedStartTime;
-    self.labelEndTime.text       = trip.formattedEndTime;
+    self.labelDistance.text = trip.formattedDistance;
+    self.labelStartTime.text = trip.formattedStartTime;
+    self.labelEndTime.text = trip.formattedEndTime;
     self.labelStartLocation.text = trip.formattedStartLocation;
-    self.labelEndLocation.text   = trip.formattedEndLocation;
-    self.labelStartAddress.text  = trip.formattedStartAddress;
-    self.labelEndAddress.text    = trip.formattedEndAddress;
+    self.labelEndLocation.text = trip.formattedEndLocation;
+    self.labelStartAddress.text = trip.formattedStartAddress;
+    self.labelEndAddress.text = trip.formattedEndAddress;
 }
 
 @end

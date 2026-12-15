@@ -1,5 +1,6 @@
 /* *****************************************************************************
- * Copyright 2023 Tourmaline Labs, Inc. All rights reserved.
+ * CLLocationManager+TLKit.m
+ * Copyright 2026 Tourmaline Labs, Inc. All rights reserved.
  * Confidential & Proprietary - Tourmaline Labs, Inc. ("TLI")
  *
  * The party receiving this software directly from TLI (the "Recipient")
@@ -23,48 +24,21 @@
 
 @implementation CLLocationManager (TLKit)
 
-- (BOOL)authorizedAlwaysWithFullAccuracy {
-    return (self.authorizationStatus == kCLAuthorizationStatusAuthorizedAlways &&
-            self.accuracyAuthorization == CLAccuracyAuthorizationFullAccuracy);
-}
-
 - (NSString *)formattedAuthorizationStatus {
-    BOOL fullAccuracy = self.accuracyAuthorization == CLAccuracyAuthorizationFullAccuracy;
+    NSString *accuracy =
+        self.accuracyAuthorization == CLAccuracyAuthorizationFullAccuracy ? @"Precise" : @"Approximate";
     switch (self.authorizationStatus) {
-        case kCLAuthorizationStatusNotDetermined: {
-            return @"Request";
-        }
-        case kCLAuthorizationStatusAuthorizedAlways: {
-            NSString *text = @"Always";
-            if (fullAccuracy == NO) {
-                text = [text stringByAppendingString:@" (Reduced Accuracy)"];
-            }
-            return text;
-        }
-        case kCLAuthorizationStatusAuthorizedWhenInUse: {
-            NSString *text = @"Only When In Use";
-            if (fullAccuracy == NO) {
-                text = [text stringByAppendingString:@" (Reduced Accuracy)"];
-            }
-            return text;
-        }
-        case kCLAuthorizationStatusDenied: {
-            return @"Never";
-        }
+        case kCLAuthorizationStatusAuthorizedAlways:
+            return [@"Always · " stringByAppendingString:accuracy];
+        case kCLAuthorizationStatusAuthorizedWhenInUse:
+            return [@"While using · " stringByAppendingString:accuracy];
+        case kCLAuthorizationStatusRestricted:
+            return @"Restricted";
+        case kCLAuthorizationStatusDenied:
+            return @"Denied";
         default:
-            break;
+            return @"Not requested";
     }
-    return @"?";
-}
-
-- (nullable NSString *)formattedAuthorizationStatusFooter {
-    if (self.authorizedAlwaysWithFullAccuracy) {
-        return nil;
-    }
-    if (self.authorizationStatus == kCLAuthorizationStatusNotDetermined) {
-        return @"TLKit needs Location Services to monitor safe driving behavior.";
-    }
-    return @"Please go to 'Settings/Privacy/Location Services/TLKitExample' and allow 'Always' & 'Precise' location access";
 }
 
 @end

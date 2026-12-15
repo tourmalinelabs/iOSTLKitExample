@@ -1,21 +1,16 @@
 PODS:
-  - SVProgressHUD (2.2.1)
-  - TLKit (24.0.26030501)
+  - TLKit (24.0.26120701)
 
 DEPENDENCIES:
-  - SVProgressHUD
-  - TLKit
+  - TLKit (= 24.0.26120701)
 
 SPEC REPOS:
-  https://github.com/CocoaPods/Specs.git:
-    - SVProgressHUD
   https://github.com/tourmalinelabs/iOSTLKitSDK.git:
     - TLKit
 
 SPEC CHECKSUMS:
-  SVProgressHUD: db27c54e6e18bc903341661fc9feb55e04905cc4
-  TLKit: fcd7a6b43138a0bacd95fcb1e82fd9e41b29b4a0
+  TLKit: d3d41f89f53befe09e4dff1a1877428fd9d35f80
 
-PODFILE CHECKSUM: 2f729c2d2a91740206e5177f55c9cd0227bf4ab0
+PODFILE CHECKSUM: db3d022b9b794b35f9388f7d8d73cd2303cc786e
 
 COCOAPODS: 1.16.2

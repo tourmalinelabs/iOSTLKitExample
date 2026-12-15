@@ -1,5 +1,6 @@
 /* *****************************************************************************
- * Copyright 2023 Tourmaline Labs, Inc. All rights reserved.
+ * TelematicsTableViewController.m
+ * Copyright 2026 Tourmaline Labs, Inc. All rights reserved.
  * Confidential & Proprietary - Tourmaline Labs, Inc. ("TLI")
  *
  * The party receiving this software directly from TLI (the "Recipient")
@@ -21,161 +22,42 @@
 
 #import "TelematicsTableViewController.h"
 #import "TelematicsCell.h"
-#import <TLKit/TLActivityManager.h>
-#import <TLKit/TLTelematicsEvent.h>
-#import <TLKit/TLActivity.h>
-
-@import SVProgressHUD;
-
-NS_ASSUME_NONNULL_BEGIN
-
-@interface TelematicsTableViewController ()
-// Internal
-@property (strong, nonatomic) TLActivityManager *activityManager;
-@property (strong, nonatomic) NSArray<TLTelematicsEvent *> *events;
-// Private
-- (void)startTelematicsMonitoring;
-- (void)stopTelematicsMonitoring;
-- (void)queryTelematicsEvents;
-@end
-
-NS_ASSUME_NONNULL_END
+#import "AppDelegate.h"
 
 @implementation TelematicsTableViewController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    
-    // holds the events
-    self.events = @[];
-    
-    // start telematics events monitoring
-    [self startTelematicsMonitoring];
-    
-    // query previous telematics events
-    [self queryTelematicsEvents];
+    self.title = @"Driving events";
+    self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeNever;
+    self.tableView.allowsSelection = NO;
+    [NSNotificationCenter.defaultCenter addObserver:self
+                                           selector:@selector(refresh:)
+                                               name:TLKitStatusDidChangeNotification
+                                             object:AppDelegate.instance.session];
 }
 
-- (void)dealloc {
-    // stop telematics events monitoring
-    [self stopTelematicsMonitoring];
+- (void)refresh:(NSNotification *)notification {
+    [self.tableView reloadData];
 }
-
-- (void)didReceiveMemoryWarning {
-    [super didReceiveMemoryWarning];
-}
-
-- (void)startTelematicsMonitoring {
-    // initialize TLActivityManager
-    NSLog(@"<< Initializing Activity Manager >>");
-    self.activityManager = TLActivityManager.new;
-    
-    // start telematics event monitoring
-    NSLog(@"<< Starting Telematics events Monitoring >>");
-    __weak __typeof__(self) weakSelf = self;
-    [self.activityManager listenForTelematicsEventsToQueue:dispatch_get_main_queue()
-                                               withHandler:^(TLTelematicsEvent * _Nullable evt, NSError * _Nullable err) {
-        // handle error
-        if (err) {
-            NSLog(@"Failed to register lstnr: %@", err);
-            return;
-        }
-
-        NSLog(@"New TLTelematicsEvent: %@", evt);
-        if (!weakSelf) return;
-
-        // hold the new telematics event
-        weakSelf.events = [weakSelf.events arrayByAddingObject:evt];
-
-        // reload table view
-        [weakSelf.tableView reloadData];
-    }];
-}
-
-- (void)stopTelematicsMonitoring {
-    // stop Telematics events Monitoring
-    [self.activityManager stopListeningForTelematicsEvents];
-    NSLog(@"<< Stopped Telematics monitoring >>");
-}
-
-- (void)queryTelematicsEvents {
-    // show progress
-    [SVProgressHUD setMinimumDismissTimeInterval:1.0f];
-    [SVProgressHUD show];
-    
-    __weak __typeof__(self) weakSelf = self;
-    
-    void(^QueryTelematicsForTrip)(NSUUID *tripId) = ^(NSUUID *tripId) {
-        
-        if (!weakSelf) {
-            [SVProgressHUD dismiss];
-            return;
-        }
-        
-        [weakSelf.activityManager queryTelematicsEventsForTrip:tripId
-                                                       toQueue:dispatch_get_main_queue()
-                                                   withHandler:^(NSArray * _Nullable results, NSError * _Nullable error) {
-            [SVProgressHUD dismiss];
-
-            // handle error
-            if (error) {
-                NSLog(@"Query Telematics failed with error: %@",
-                      error);
-                return;
-            }
-
-            NSLog(@"Query Telematics events result: %@", results);
-            if (!weakSelf) return;
-
-            if (results.count == 0) {
-                [SVProgressHUD showInfoWithStatus:@"No Data"];
-            }
-
-            // holds events and reload table view
-            weakSelf.events = results;
-            [weakSelf.tableView reloadData];
-        }];
-    };
-
-    NSDate *now = NSDate.date;
-    NSDate *lastMonth = [now dateByAddingTimeInterval:-2592000];
-    
-    [self.activityManager queryTripsFromDate:lastMonth
-                                      toDate:now
-                                   withLimit:1
-                                     toQueue:dispatch_get_main_queue()
-                                 withHandler:^(NSArray<__kindof TLActivity *> * _Nullable activities, NSError * _Nullable err) {
-        if (!weakSelf) {
-            [SVProgressHUD dismiss];
-            return;
-        }
-
-        // handle error
-        if (err) {
-            NSLog(@"Query Trips failed with error: %@", err);
-            [SVProgressHUD showErrorWithStatus:@"Query Trips failed"];
-            return;
-        }
-        // no data to display
-        if (activities.count == 0) {
-            [SVProgressHUD showInfoWithStatus:@"No Data"];
-            return;
-        }
-        
-        // query telematics for the latest drive
-        QueryTelematicsForTrip(activities.firstObject.id);
-    }];
-}
-
-#pragma mark - Table view data source
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return self.events.count;
+    return MAX(1, AppDelegate.instance.session.events.count);
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    TelematicsCell *cell = [tableView dequeueReusableCellWithIdentifier:@"TelematicsCellIdentifier" forIndexPath:indexPath];
-    [cell configureCellWithTelematicsEvent:self.events[indexPath.row]];
+    NSArray *records = AppDelegate.instance.session.events;
+    if (!records.count) {
+        UITableViewCell *empty = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault
+                                                        reuseIdentifier:nil];
+        UIListContentConfiguration *content = UIListContentConfiguration.cellConfiguration;
+        content.text = @"No data yet";
+        empty.contentConfiguration = content;
+        return empty;
+    }
+    TelematicsCell *cell = [tableView dequeueReusableCellWithIdentifier:@"TelematicsCellIdentifier"
+                                                           forIndexPath:indexPath];
+    [cell configureCellWithTelematicsEvent:records[indexPath.row]];
     return cell;
 }
 

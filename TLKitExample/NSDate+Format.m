@@ -1,5 +1,6 @@
 /* *****************************************************************************
- * Copyright 2023 Tourmaline Labs, Inc. All rights reserved.
+ * NSDate+Format.m
+ * Copyright 2026 Tourmaline Labs, Inc. All rights reserved.
  * Confidential & Proprietary - Tourmaline Labs, Inc. ("TLI")
  *
  * The party receiving this software directly from TLI (the "Recipient")
@@ -28,7 +29,7 @@
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         formatter = [[NSDateFormatter alloc] init];
-        formatter.locale    = NSLocale.currentLocale;
+        formatter.locale = NSLocale.currentLocale;
         formatter.dateStyle = NSDateFormatterMediumStyle;
         formatter.timeStyle = NSDateFormatterMediumStyle;
     });
@@ -36,6 +37,7 @@
 }
 
 - (NSString *)formattedDateTimeWithTimeZone:(NSTimeZone *)timeZone {
+    // A trip can start and end in different time zones.
     NSDate.formatter.timeZone = timeZone;
     return [NSDate.formatter stringFromDate:self];
 }

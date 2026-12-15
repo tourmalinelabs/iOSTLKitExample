@@ -1,5 +1,6 @@
 /* *****************************************************************************
- * Copyright 2023 Tourmaline Labs, Inc. All rights reserved.
+ * TLTelematicsEvent+Format.m
+ * Copyright 2026 Tourmaline Labs, Inc. All rights reserved.
  * Confidential & Proprietary - Tourmaline Labs, Inc. ("TLI")
  *
  * The party receiving this software directly from TLI (the "Recipient")
@@ -25,39 +26,31 @@
 @implementation TLTelematicsEvent (Format)
 
 - (NSString *)formattedTripID {
-    return [NSString stringWithFormat:@"Trip ID: %@",
-            self.tripId.UUIDString];
+    return [NSString stringWithFormat:@"Trip ID: %@", self.tripId.UUIDString];
 }
 
 - (NSString *)formattedType {
-    return [NSString stringWithFormat:@"Type: %@",
-            self.typeStr];
+    return [NSString stringWithFormat:@"Type: %@", self.typeStr];
 }
 
 - (NSString *)formattedTime {
-    return [NSString stringWithFormat:@"Time: %@",
-            [self.time formattedDateTimeWithTimeZone:self.timeZone]];
+    return [NSString stringWithFormat:@"Time: %@", [self.time formattedDateTimeWithTimeZone:self.timeZone]];
 }
 
 - (NSString *)formattedDuration {
-    return [NSString stringWithFormat:@"Duration (seconds): %f",
-            self.duration];
+    return [NSString stringWithFormat:@"Duration (seconds): %f", self.duration];
 }
 
 - (NSString *)formattedCoordinate {
-    return [NSString stringWithFormat:@"Coordinate: %f, %f",
-            self.latitude,
-            self.longitude];
+    return [NSString stringWithFormat:@"Coordinate: %f, %f", self.latitude, self.longitude];
 }
 
 - (NSString *)formattedSpeed {
-    return [NSString stringWithFormat:@"Speed: %f",
-            self.speed];
+    return [NSString stringWithFormat:@"Speed: %f", self.speed];
 }
 
 - (NSString *)formattedSeverity {
-    return [NSString stringWithFormat:@"Severity: %f",
-            self.severity];
+    return [NSString stringWithFormat:@"Severity: %f", self.severity];
 }
 
 @end

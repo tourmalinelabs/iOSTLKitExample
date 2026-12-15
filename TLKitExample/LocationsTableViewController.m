@@ -1,5 +1,6 @@
 /* *****************************************************************************
- * Copyright 2023 Tourmaline Labs, Inc. All rights reserved.
+ * LocationsTableViewController.m
+ * Copyright 2026 Tourmaline Labs, Inc. All rights reserved.
  * Confidential & Proprietary - Tourmaline Labs, Inc. ("TLI")
  *
  * The party receiving this software directly from TLI (the "Recipient")
@@ -21,76 +22,42 @@
 
 #import "LocationsTableViewController.h"
 #import "LocationCell.h"
-
-#import <TLKit/TLLocationManager.h>
-#import <TLKit/TLLocation.h>
-
-@import SVProgressHUD;
-
-@interface LocationsTableViewController ()
-@property(nonatomic) NSArray<TLLocation *> *locations;
-- (void)queryLocations;
-@end
+#import "AppDelegate.h"
 
 @implementation LocationsTableViewController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-
-    // hold the locations
-    self.locations = @[];
-
-    // query locations
-    [self queryLocations];
+    self.title = @"Locations";
+    self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeNever;
+    self.tableView.allowsSelection = NO;
+    [NSNotificationCenter.defaultCenter addObserver:self
+                                           selector:@selector(refresh:)
+                                               name:TLKitStatusDidChangeNotification
+                                             object:AppDelegate.instance.session];
 }
 
-- (void)dealloc {
-    // dimiss progress if needed
-    [SVProgressHUD dismiss];
+- (void)refresh:(NSNotification *)notification {
+    [self.tableView reloadData];
 }
-
-- (void)queryLocations {
-    // shows progress
-    [SVProgressHUD show];
-
-    NSDate *now = NSDate.date;
-    NSDate *lastWeek = [now dateByAddingTimeInterval:-604800];
-    
-    // query locations since last week with a limit of max 20 results
-    __weak __typeof__(self) weakSelf = self;
-    [TLLocationManager.new queryLocationsFromDate:lastWeek
-                                           toDate:now
-                                        withLimit:20
-                                          toQueue:dispatch_get_main_queue()
-                                      withHandler:^(NSArray<TLLocation *> * _Nullable locations, NSError * _Nullable err) {
-        // dismiss progress
-        [SVProgressHUD dismiss];
-        
-        // handle error
-        if (err) {
-            NSLog(@"Query Locations failed with error: %@", err);
-            return;
-        }
-        NSLog(@"Query Locations result: %@", locations);
-        
-        if (!weakSelf) return;
-        
-        // updates the ui
-        weakSelf.locations = locations;
-        [weakSelf.tableView reloadData];
-    }];
-}
-
-#pragma mark - Table view data source
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    return self.locations.count;
+    return MAX(1, AppDelegate.instance.session.locations.count);
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    static NSString *cellIdentifier = @"LocationCellIdentifier";
-    LocationCell *cell = [tableView dequeueReusableCellWithIdentifier:cellIdentifier forIndexPath:indexPath];
-    [cell configureCellWithLocation:self.locations[indexPath.row]];
+    NSArray *records = AppDelegate.instance.session.locations;
+    if (!records.count) {
+        UITableViewCell *empty = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault
+                                                        reuseIdentifier:nil];
+        UIListContentConfiguration *content = UIListContentConfiguration.cellConfiguration;
+        content.text = @"No data yet";
+        empty.contentConfiguration = content;
+        return empty;
+    }
+    LocationCell *cell = [tableView dequeueReusableCellWithIdentifier:@"LocationCellIdentifier"
+                                                         forIndexPath:indexPath];
+    [cell configureCellWithLocation:records[indexPath.row]];
     return cell;
 }
 

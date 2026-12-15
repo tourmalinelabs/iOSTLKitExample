@@ -1,5 +1,6 @@
 /* *****************************************************************************
- * Copyright 2023 Tourmaline Labs, Inc. All rights reserved.
+ * LocationCell.m
+ * Copyright 2026 Tourmaline Labs, Inc. All rights reserved.
  * Confidential & Proprietary - Tourmaline Labs, Inc. ("TLI")
  *
  * The party receiving this software directly from TLI (the "Recipient")
@@ -18,30 +19,24 @@
  * application of any third party copyright notice to that third party's
  * code.
  * ****************************************************************************/
+
 #import "LocationCell.h"
 #import "TLLocation+Format.h"
 
 @interface LocationCell ()
-// IBOutlets
-@property (weak, nonatomic) IBOutlet UILabel *labelLocation;
-@property (weak, nonatomic) IBOutlet UILabel *labelTime;
-@property (weak, nonatomic) IBOutlet UILabel *labelAddress;
-@property (weak, nonatomic) IBOutlet UILabel *labelState;
+@property (nonatomic, weak) IBOutlet UILabel *labelLocation;
+@property (nonatomic, weak) IBOutlet UILabel *labelTime;
+@property (nonatomic, weak) IBOutlet UILabel *labelAddress;
+@property (nonatomic, weak) IBOutlet UILabel *labelState;
 @end
 
 @implementation LocationCell
 
-- (void)awakeFromNib {
-    [super awakeFromNib];
-}
-
-#pragma mark - Public
-
 - (void)configureCellWithLocation:(TLLocation *)location {
     self.labelLocation.text = location.formattedLocation;
-    self.labelTime.text     = location.formattedTime;
-    self.labelAddress.text  = location.formattedAddress;
-    self.labelState.text    = location.formattedState;
+    self.labelTime.text = location.formattedTime;
+    self.labelAddress.text = location.formattedAddress;
+    self.labelState.text = location.formattedState;
 }
 
 @end

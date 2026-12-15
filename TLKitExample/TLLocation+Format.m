@@ -1,5 +1,6 @@
 /* *****************************************************************************
- * Copyright 2023 Tourmaline Labs, Inc. All rights reserved.
+ * TLLocation+Format.m
+ * Copyright 2026 Tourmaline Labs, Inc. All rights reserved.
  * Confidential & Proprietary - Tourmaline Labs, Inc. ("TLI")
  *
  * The party receiving this software directly from TLI (the "Recipient")
@@ -25,24 +26,21 @@
 @implementation TLLocation (Format)
 
 - (NSString *)formattedLocation {
-    return [NSString stringWithFormat:@"Location: %f, %f",
-            self.coordinate.latitude,
-            self.coordinate.longitude];
+    return
+        [NSString stringWithFormat:@"Location: %f, %f", self.coordinate.latitude, self.coordinate.longitude];
 }
 
 - (NSString *)formattedTime {
-    return [NSString stringWithFormat:@"Start time: %@",
-            [self.timestamp formattedDateTimeWithTimeZone:self.timezone]];
+    return
+        [NSString stringWithFormat:@"Time: %@", [self.timestamp formattedDateTimeWithTimeZone:self.timezone]];
 }
 
 - (NSString *)formattedAddress {
-    return [NSString stringWithFormat:@"Address: %@",
-            self.address.length ? self.address : @"-"];
+    return [NSString stringWithFormat:@"Address: %@", self.address.length ? self.address : @"-"];
 }
 
 - (NSString *)formattedState {
-    return [NSString stringWithFormat:@"State: %@",
-            self.activityStateStr];
+    return [NSString stringWithFormat:@"State: %@", self.activityStateStr];
 }
 
 @end

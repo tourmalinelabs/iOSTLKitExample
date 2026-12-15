@@ -1,5 +1,6 @@
 /* *****************************************************************************
- * Copyright 2023 Tourmaline Labs, Inc. All rights reserved.
+ * CLLocation+Format.h
+ * Copyright 2026 Tourmaline Labs, Inc. All rights reserved.
  * Confidential & Proprietary - Tourmaline Labs, Inc. ("TLI")
  *
  * The party receiving this software directly from TLI (the "Recipient")
@@ -19,12 +20,14 @@
  * code.
  * ****************************************************************************/
 
-@import CoreLocation;
+#import <CoreLocation/CoreLocation.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
 @interface CLLocation (Format)
+
 - (NSString *)formattedLatLng;
+
 @end
 
 NS_ASSUME_NONNULL_END

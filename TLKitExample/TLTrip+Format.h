@@ -1,5 +1,6 @@
 /* *****************************************************************************
- * Copyright 2023 Tourmaline Labs, Inc. All rights reserved.
+ * TLTrip+Format.h
+ * Copyright 2026 Tourmaline Labs, Inc. All rights reserved.
  * Confidential & Proprietary - Tourmaline Labs, Inc. ("TLI")
  *
  * The party receiving this software directly from TLI (the "Recipient")
@@ -24,6 +25,7 @@
 NS_ASSUME_NONNULL_BEGIN
 
 @interface TLTrip (Format)
+
 - (NSString *)formattedID;
 - (NSString *)formattedType;
 - (NSString *)formattedState;
@@ -35,6 +37,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (NSString *)formattedEndLocation;
 - (NSString *)formattedStartAddress;
 - (NSString *)formattedEndAddress;
+
 @end
 
 NS_ASSUME_NONNULL_END
